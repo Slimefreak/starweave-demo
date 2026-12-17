@@ -12,4 +12,6 @@ Dobbeltklik på index.html. Ingen installation, konto eller netforbindelse er n�
 4. Del adressen, som Pages viser, når udgivelsen er klar.
 
 ## Data og afgrænsning
-Demoen har kun indbyggede, fiktive data. Den indeholder ikke private Obsidian-noter, lokale Windows-stier eller skrivebordets Windows-hjælper. Den læser ikke din Obsidian og sender ikke data over nettet. Scanneren kontrollerer forbindelserne i demografen, ikke notetekst. Dette er browserdemoen, ikke installationspakken til den interaktive Windows-baggrund.
+Demoen har kun indbyggede, fiktive data. Den indeholder ikke private Obsidian-noter, lokale Windows-stier eller skrivebordets Windows-hjælper. Den læser ikke Obsidian automatisk og sender aldrig data over nettet. Scanneren kontrollerer forbindelserne i demografen, ikke notetekst. Dette er browserdemoen, ikke installationspakken til den interaktive Windows-baggrund.
+## Læs egne Obsidian-noter
+Vælg **Vælg Obsidian-mappe** i browseren, og peg på roden af din vault. Klik på en node for at læse noten, se rå Markdown eller åbne den i Obsidian. Obsidian skal kun være installeret og kende vaulten, hvis du vil bruge **Åbn i Obsidian**. Store bokse er begrænset til de første 450 Markdown-noter i grafen. Ingen filer sendes eller gemmes af demoen; **Tilbage til demo** frakobler den valgte mappe.

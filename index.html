@@ -1,7 +1,7 @@
 <!doctype html><html lang="da"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stjernevæv · Interaktiv 3D-baggrund</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#1c1c1c;color:#d4d4d4;font:13px system-ui}canvas{display:block;width:100vw;height:100vh;cursor:grab;touch-action:none}canvas.drag{cursor:grabbing}#help{position:fixed;left:50%;bottom:23px;transform:translateX(-50%);text-align:center;pointer-events:none;color:#c0c3c6;font-size:11px;line-height:1.35;white-space:nowrap;padding:7px 13px;border:1px solid #ffffff0f;border-radius:8px;background:#1a1b1dba}#help strong{font-weight:550;letter-spacing:.13em;color:#d0d0d0}#card{position:fixed;left:25px;bottom:22px;padding:12px 15px;border:1px solid #52575f;border-radius:8px;background:#1c1e22e8;pointer-events:none;max-width:70vw}#card[hidden]{display:none}#card b{display:block;color:#ece9e2;margin-bottom:3px}#card span{color:#b6b9bf}
-</style><canvas id="scene" aria-label="Interaktiv 3D-graf"></canvas><div id="help"><strong>STJERNEVÆV</strong><br>Træk: drej · Rul: zoom · Klik: vælg</div><div id="card" hidden><b id="name"></b><span id="desc"></span></div>
+</style><canvas id="scene" aria-label="Interaktiv 3D-graf"></canvas><div id="help"><strong>STJERNEVÆV</strong><br>Træk: drej · Rul: zoom · Klik: læs note</div><div id="card" hidden><b id="name"></b><span id="desc"></span></div>
 <script>window.OBSIDIAN_GRAPH={"nodes":[{"title":"Skitser","vault":"VÆRKSTED","rel":"Skitser/Skitser.md"},{"title":"Lysstudie","vault":"VÆRKSTED","rel":"Skitser/Lysstudie.md"},{"title":"Vindkort","vault":"VÆRKSTED","rel":"Skitser/Vindkort.md"},{"title":"Formprøver","vault":"VÆRKSTED","rel":"Skitser/Formprøver.md"},{"title":"Idébank","vault":"VÆRKSTED","rel":"Skitser/Idébank.md"},{"title":"Strukturer","vault":"VÆRKSTED","rel":"Skitser/Strukturer.md"},{"title":"Mønstre","vault":"VÆRKSTED","rel":"Skitser/Mønstre.md"},{"title":"Farver","vault":"VÆRKSTED","rel":"Skitser/Farver.md"},{"title":"Bevægelser","vault":"VÆRKSTED","rel":"Skitser/Bevægelser.md"},{"title":"Maskiner","vault":"VÆRKSTED","rel":"Skitser/Maskiner.md"},{"title":"Robotben","vault":"VÆRKSTED","rel":"Skitser/Robotben.md"},{"title":"Lasertest","vault":"VÆRKSTED","rel":"Skitser/Lasertest.md"},{"title":"Prototyper","vault":"VÆRKSTED","rel":"Prototyper/Prototyper.md"},{"title":"Dockingstation","vault":"VÆRKSTED","rel":"Prototyper/Dockingstation.md"},{"title":"Optisk sensor","vault":"VÆRKSTED","rel":"Prototyper/Optisk sensor.md"},{"title":"Vejviser","vault":"VÆRKSTED","rel":"Prototyper/Vejviser.md"},{"title":"Støjfilter","vault":"VÆRKSTED","rel":"Prototyper/Støjfilter.md"},{"title":"Banekort","vault":"VÆRKSTED","rel":"Prototyper/Banekort.md"},{"title":"Kontrolpanel","vault":"VÆRKSTED","rel":"Prototyper/Kontrolpanel.md"},{"title":"Moduler","vault":"VÆRKSTED","rel":"Prototyper/Moduler.md"},{"title":"Interaktion","vault":"VÆRKSTED","rel":"Prototyper/Interaktion.md"},{"title":"Brugerprøve","vault":"VÆRKSTED","rel":"Prototyper/Brugerprøve.md"},{"title":"Materialer","vault":"VÆRKSTED","rel":"Prototyper/Materialer.md"},{"title":"Skærmtest","vault":"VÆRKSTED","rel":"Prototyper/Skærmtest.md"},{"title":"Noter","vault":"VÆRKSTED","rel":"Noter/Noter.md"},{"title":"Værktøjskasse","vault":"VÆRKSTED","rel":"Noter/Værktøjskasse.md"},{"title":"Referencer","vault":"VÆRKSTED","rel":"Noter/Referencer.md"},{"title":"Kamerabaner","vault":"VÆRKSTED","rel":"Noter/Kamerabaner.md"},{"title":"Designbeslutninger","vault":"VÆRKSTED","rel":"Noter/Designbeslutninger.md"},{"title":"Farvepalette","vault":"VÆRKSTED","rel":"Noter/Farvepalette.md"},{"title":"Dimensioner","vault":"VÆRKSTED","rel":"Noter/Dimensioner.md"},{"title":"Arbejdsgang","vault":"VÆRKSTED","rel":"Noter/Arbejdsgang.md"},{"title":"Lydforsøg","vault":"VÆRKSTED","rel":"Noter/Lydforsøg.md"},{"title":"Afprøvning","vault":"VÆRKSTED","rel":"Noter/Afprøvning.md"},{"title":"Punktnet","vault":"VÆRKSTED","rel":"Noter/Punktnet.md"},{"title":"Bogmærker","vault":"VÆRKSTED","rel":"Noter/Bogmærker.md"},{"title":"Stjernekort","vault":"OBSERVATORIUM","rel":"Stjernekort/Stjernekort.md"},{"title":"Polarstjerne","vault":"OBSERVATORIUM","rel":"Stjernekort/Polarstjerne.md"},{"title":"Stjernehob","vault":"OBSERVATORIUM","rel":"Stjernekort/Stjernehob.md"},{"title":"Månebane","vault":"OBSERVATORIUM","rel":"Stjernekort/Månebane.md"},{"title":"Nordlys","vault":"OBSERVATORIUM","rel":"Stjernekort/Nordlys.md"},{"title":"Orion","vault":"OBSERVATORIUM","rel":"Stjernekort/Orion.md"},{"title":"Komethale","vault":"OBSERVATORIUM","rel":"Stjernekort/Komethale.md"},{"title":"Månefaser","vault":"OBSERVATORIUM","rel":"Stjernekort/Månefaser.md"},{"title":"Satellit","vault":"OBSERVATORIUM","rel":"Stjernekort/Satellit.md"},{"title":"Vinkelmål","vault":"OBSERVATORIUM","rel":"Stjernekort/Vinkelmål.md"},{"title":"Spiralgalakse","vault":"OBSERVATORIUM","rel":"Stjernekort/Spiralgalakse.md"},{"title":"Asteroider","vault":"OBSERVATORIUM","rel":"Stjernekort/Asteroider.md"},{"title":"Logbog","vault":"OBSERVATORIUM","rel":"Logbog/Logbog.md"},{"title":"Mørketid","vault":"OBSERVATORIUM","rel":"Logbog/Mørketid.md"},{"title":"Klar himmel","vault":"OBSERVATORIUM","rel":"Logbog/Klar himmel.md"},{"title":"Vejrnotater","vault":"OBSERVATORIUM","rel":"Logbog/Vejrnotater.md"},{"title":"Skydække","vault":"OBSERVATORIUM","rel":"Logbog/Skydække.md"},{"title":"Kalibrering","vault":"OBSERVATORIUM","rel":"Logbog/Kalibrering.md"},{"title":"Lange optagelser","vault":"OBSERVATORIUM","rel":"Logbog/Lange optagelser.md"},{"title":"Teleskop","vault":"OBSERVATORIUM","rel":"Logbog/Teleskop.md"},{"title":"Natsyn","vault":"OBSERVATORIUM","rel":"Logbog/Natsyn.md"},{"title":"Fokuspunkt","vault":"OBSERVATORIUM","rel":"Logbog/Fokuspunkt.md"},{"title":"Horisont","vault":"OBSERVATORIUM","rel":"Logbog/Horisont.md"},{"title":"Måledata","vault":"OBSERVATORIUM","rel":"Logbog/Måledata.md"},{"title":"Arkiv","vault":"OBSERVATORIUM","rel":"Arkiv/Arkiv.md"},{"title":"Januar","vault":"OBSERVATORIUM","rel":"Arkiv/Januar.md"},{"title":"Februar","vault":"OBSERVATORIUM","rel":"Arkiv/Februar.md"},{"title":"Marts","vault":"OBSERVATORIUM","rel":"Arkiv/Marts.md"},{"title":"April","vault":"OBSERVATORIUM","rel":"Arkiv/April.md"},{"title":"Maj","vault":"OBSERVATORIUM","rel":"Arkiv/Maj.md"},{"title":"Juni","vault":"OBSERVATORIUM","rel":"Arkiv/Juni.md"},{"title":"Juli","vault":"OBSERVATORIUM","rel":"Arkiv/Juli.md"},{"title":"August","vault":"OBSERVATORIUM","rel":"Arkiv/August.md"},{"title":"September","vault":"OBSERVATORIUM","rel":"Arkiv/September.md"},{"title":"Oktober","vault":"OBSERVATORIUM","rel":"Arkiv/Oktober.md"},{"title":"November","vault":"OBSERVATORIUM","rel":"Arkiv/November.md"},{"title":"December","vault":"OBSERVATORIUM","rel":"Arkiv/December.md"}],"links":[[0,1],[0,2],[1,2],[0,3],[0,4],[3,4],[0,5],[4,5],[0,6],[0,7],[6,7],[0,8],[7,8],[4,8],[0,9],[0,10],[9,10],[0,11],[10,11],[12,13],[12,14],[13,14],[12,15],[12,16],[15,16],[12,17],[16,17],[12,18],[12,19],[18,19],[12,20],[19,20],[16,20],[12,21],[12,22],[21,22],[12,23],[22,23],[24,25],[24,26],[25,26],[24,27],[24,28],[27,28],[24,29],[28,29],[24,30],[24,31],[30,31],[24,32],[31,32],[28,32],[24,33],[24,34],[33,34],[24,35],[34,35],[0,12],[0,24],[16,27],[36,37],[36,38],[37,38],[36,39],[36,40],[39,40],[36,41],[40,41],[36,42],[36,43],[42,43],[36,44],[43,44],[40,44],[36,45],[36,46],[45,46],[36,47],[46,47],[48,49],[48,50],[49,50],[48,51],[48,52],[51,52],[48,53],[52,53],[48,54],[48,55],[54,55],[48,56],[55,56],[52,56],[48,57],[48,58],[57,58],[48,59],[58,59],[60,61],[60,62],[61,62],[60,63],[60,64],[63,64],[60,65],[64,65],[60,66],[60,67],[66,67],[60,68],[67,68],[64,68],[60,69],[60,70],[69,70],[60,71],[70,71],[60,72],[68,72],[36,48],[36,60],[52,63],[2,39],[14,51],[26,63]]};</script>
 <script>
 'use strict';
@@ -10,22 +10,33 @@ const card=document.querySelector('#card'), nm=document.querySelector('#name'), 
 let seed=24192;
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/4294967296}
 function v(){const z=rand()*2-1,t=rand()*6.2831853,r=Math.sqrt(1-z*z);return [r*Math.cos(t),r*Math.sin(t),z]}
-const pts=[],links=[],present=new Set(); const palette={VÆRKSTED:{rgb:'78,213,216',node:'#5ed8dc',light:'#b2f6f7'},OBSERVATORIUM:{rgb:'243,174,88',node:'#f4b65f',light:'#ffe0a2'},fallback:{rgb:'178,178,178',node:'#d7d7d7',light:'#f1f1f1'}}; const shade=p=>palette[p.vault]??palette.fallback;
+const pts=[],links=[],present=new Set(); const palette={VÆRKSTED:{rgb:'78,213,216',node:'#5ed8dc',light:'#b2f6f7'},OBSERVATORIUM:{rgb:'243,174,88',node:'#f4b65f',light:'#ffe0a2'},fallback:{rgb:'178,178,178',node:'#d7d7d7',light:'#f1f1f1'}}; const shade=p=>Object.hasOwn(palette,p.vault)?palette[p.vault]:{rgb:'136,210,226',node:'#86d1e4',light:'#cdf3fd'};
 function node(x,y,z,kind,grp,label){let i=pts.length;pts.push({i,x,y,z,kind,grp,label,neighbors:[],phase:rand()*6.28,alpha:rand()*.28+.64});return i}
 function line(a,b){if(a===b)return;const k=[Math.min(a,b),Math.max(a,b)].join(':');if(present.has(k))return;present.add(k);links.push([a,b]);pts[a].neighbors.push(b);pts[b].neighbors.push(a)}
-const real=window.OBSIDIAN_GRAPH;
-if(real?.nodes?.length){
+const exampleGraph=window.OBSIDIAN_GRAPH;
+let real=exampleGraph,hubs3=new Map(),badEdges=0,stations=[],crawlDuration=0;
+let start,stepNow=-1,cycle=-1,reports=0,markerUpdates=-1;
+const walkMs=6700, scanMs=2350, hold=7800;
+const panel=document.querySelector('#help');
+panel.insertAdjacentHTML('beforeend','<div id="hub-legend" style="opacity:.9"><span style="color:#45e6e2">◆</span> &nbsp;<span style="color:#ffb347">◆</span> &nbsp;<span style="color:#c77bff">◆</span> &nbsp;Tre hovednoder</div><div id="crawl-status" style="color:#bad6be"></div>');
+const statusEl=document.querySelector('#crawl-status');
+const marks=new Set(), issueNodes=new Set();
+
+function buildGraph(input){
+ real=input; pts.length=0;links.length=0;present.clear();seed=24192;
+ marks.clear();issueNodes.clear();stations=[];crawlDuration=0;badEdges=0;
+ start=undefined;stepNow=-1;cycle=-1;reports=0;markerUpdates=-1;
 const anchors=new Map();
 const groupNames=[...new Set(real.nodes.map(n=>n.vault+'/'+(n.rel.includes('/')?n.rel.split('/')[0]:'Notes')))];
-const vaultSizes={}; groupNames.forEach(g=>{const name=g.split('/')[0];vaultSizes[name]=(vaultSizes[name]||0)+1});
-const cursor={};
+const vaultSizes=Object.create(null); groupNames.forEach(g=>{const name=g.split('/')[0];vaultSizes[name]=(vaultSizes[name]||0)+1});
+const cursor=Object.create(null);
 for(const group of groupNames){const g=group.split('/')[0],i=cursor[g]??0;cursor[g]=i+1;const a=i*6.28318/Math.max(3,vaultSizes[g])-.63;anchors.set(group,[(g==='VÆRKSTED'?-.36:.36)+Math.cos(a)*.23,Math.sin(a)*.38,Math.sin(a*1.6)*.18]);}
-real.nodes.forEach(n=>{const [cx,cy,cz]=anchors.get(n.vault+'/'+(n.rel.includes('/')?n.rel.split('/')[0]:'Notes'));const [x,y,z]=v();const k=.12+rand()*.16;const i=node(cx+x*k,cy+y*k,cz+z*k,0,0,n.title);Object.assign(pts[i],{vault:n.vault,rel:n.rel,anchor:[cx,cy,cz]});});
+real.nodes.forEach(n=>{const [cx,cy,cz]=anchors.get(n.vault+'/'+(n.rel.includes('/')?n.rel.split('/')[0]:'Notes'));const [x,y,z]=v();const k=.12+rand()*.16;const i=node(cx+x*k,cy+y*k,cz+z*k,0,0,n.title);Object.assign(pts[i],{vault:n.vault,rel:n.rel,file:n.file,anchor:[cx,cy,cz]});});
 for(const e of real.links){if(Array.isArray(e)&&Number.isInteger(e[0])&&Number.isInteger(e[1])&&pts[e[0]]&&pts[e[1]])line(e[0],e[1]);}
 for(const p of pts){p.kind=p.neighbors.length>=6?2:0;p.grp=p.neighbors.length>=12?2:0;}
-for(let step=0;step<110;step++){
+for(let step=0;step<(pts.length>220?40:95);step++){
  const speed=.7-step*.004;
- for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j+=(pts.length>350?3:1)){
  const a=pts[i],b=pts[j],x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,d=x*x+y*y+z*z+.0015,k=Math.min(.09,.00025/d)*speed;
  a.x-=x*k;a.y-=y*k;a.z-=z*k;b.x+=x*k;b.y+=y*k;b.z+=z*k;
  }
@@ -33,21 +44,6 @@ for(let step=0;step<110;step++){
  a.x+=x*k;a.y+=y*k;a.z+=z*k;b.x-=x*k;b.y-=y*k;b.z-=z*k;}
  for(const p of pts){p.x+=(p.anchor[0]-p.x)*.028*speed;p.y+=(p.anchor[1]-p.y)*.028*speed;p.z+=(p.anchor[2]-p.z)*.028*speed;}
 }
-document.querySelector('#help strong').textContent='STJERNEVÆV DEMO · '+pts.length+' NOTER'; document.querySelector('#help').insertAdjacentHTML('beforeend','<br><span style="color:#7ee8e9">● VÆRKSTED</span> &nbsp; <span style="color:#ffcb85">● OBSERVATORIUM</span>');
-}else{
-const groups=[[-.50,-.34,.04,27,.27],[-.05,-.56,.00,23,.21],[.53,-.04,.16,39,.235],[-.57,.14,.08,27,.24],[-.12,.01,-.02,24,.24],[-.33,.50,-.06,22,.20],[.14,.44,.12,29,.235],[.48,.47,-.15,21,.19],[.62,-.42,-.22,15,.14]];
-const names=['Idéer','Projekter','Vidensbase','Research','Noter','Arkiv','Planer','Links','Udkast'];
-const hubs=[];
-groups.forEach(([x,y,z,n,r],g)=>{
-const h=node(x,y,z,2,g,names[g]);hubs.push(h);const ids=[];
-for(let j=0;j<n;j++){const [dx,dy,dz]=v(), radius=r*(.25+.75*Math.cbrt(rand()));const a=node(x+dx*radius,y+dy*radius,z+dz*radius*.83,0,g,names[g]+' · '+String(j+1).padStart(2,'0'));ids.push(a);if(rand()<(g===2?.94:.60))line(h,a)}
-for(const a of ids){const p=pts[a];const near=ids.filter(i=>i!==a).sort((i,j)=>dist(p,pts[i])-dist(p,pts[j]));if(rand()<.77)line(a,near[0]);if(rand()<.29&&g!==2)line(a,near[1])}
-});
-function dist(a,b){return (a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2}
-for(const [a,b] of [[0,1],[0,3],[0,4],[1,4],[4,2],[4,5],[4,6],[3,5],[2,8],[6,7],[2,7]])line(hubs[a],hubs[b]);
-for(let j=0;j<125;j++){const [x,y,z]=v(),r=.68+rand()*.35;if(Math.abs(z)>.85&&rand()<.4)continue;const a=node(x*r,y*r,z*r*.63,0,-1,'Løs idé '+(j+1));if(rand()<.32){const near=hubs.slice().sort((i,k)=>dist(pts[a],pts[i])-dist(pts[a],pts[k]))[0];line(a,near)}}
-}
-'use strict';
 const priority=[...pts].sort((a,b)=>b.neighbors.length-a.neighbors.length||a.i-b.i);
 const main=[], usedVault=new Set();
 for(const p of priority){if(p.vault&&!usedVault.has(p.vault)&&main.length<3){main.push(p);usedVault.add(p.vault)}}
@@ -57,7 +53,7 @@ const mainTones=[
  {node:'#ffb347',light:'#ffe2a6',rgb:'255,179,71',label:'Gylden'},
  {node:'#c77bff',light:'#edd4ff',rgb:'199,123,255',label:'Violet'}
 ];
-const hubs3=new Map(main.map((p,i)=>[p.i,mainTones[i]]));
+hubs3=new Map(main.map((p,i)=>[p.i,mainTones[i]]));
 const priorityRoute=[...pts].sort((a,b)=>b.neighbors.length-a.neighbors.length||a.i-b.i);
 const route=[], regions=main.map(p=>({root:p.i,branches:[],cursor:0}));
 function graphDistances(root){
@@ -82,27 +78,23 @@ do{
   for(let i=0;i<5&&reg.cursor<reg.branches.length;i++)route.push(reg.branches[reg.cursor++]);
  }
 }while(regions.some(r=>r.cursor<r.branches.length));
-const panel=document.querySelector('#help');
-panel.insertAdjacentHTML('beforeend','<div id="hub-legend" style="opacity:.9"><span style="color:#45e6e2">◆</span> &nbsp;<span style="color:#ffb347">◆</span> &nbsp;<span style="color:#c77bff">◆</span> &nbsp;Tre hovednoder</div><div id="crawl-status" style="color:#bad6be"></div>');
-const statusEl=document.querySelector('#crawl-status');
-const marks=new Set(), issueNodes=new Set();
-let badEdges=0;
 if(real?.links){for(const e of real.links){
  if(!Array.isArray(e)||e.length!==2||!Number.isInteger(e[0])||!Number.isInteger(e[1])||!pts[e[0]]||!pts[e[1]]||e[0]===e[1]){
   badEdges++;if(pts[e?.[0]])issueNodes.add(e[0]);if(pts[e?.[1]])issueNodes.add(e[1]);
  }
 }}
 for(const p of pts){if(!p.label||p.neighbors.some(n=>!pts[n]?.neighbors.includes(p.i)))issueNodes.add(p.i)}
-let start,stepNow=-1,cycle=-1,reports=0;
-const walkMs=6700, scanMs=2350, hold=7800;
-const stations=[], planned=new Set();let crawlDuration=0;
+const planned=new Set();
 for(let i=0;i<route.length;i++){
  const id=route[i], fresh=!planned.has(id), pause=hubs3.has(id)?(fresh?3600:2450):(fresh?scanMs:220);
  planned.add(id);
  const next=route[Math.min(i+1,route.length-1)],p1=pts[id],p2=pts[next];const length=Math.hypot((p2.x-p1.x)*920,(p2.y-p1.y)*630,(p2.z-p1.z)*450);const walk=Math.min(26000,Math.max(walkMs,length*21));stations.push({id,next,begin:crawlDuration,pause,fresh,walk});
  crawlDuration+=pause+(i===route.length-1?0:walk);
 }
-let markerUpdates=-1;
+
+ document.querySelector('#help strong').textContent=(input===exampleGraph?'STJERNEVÆV DEMO':'LOKAL OBSIDIAN')+' · '+pts.length+' NOTER';
+}
+buildGraph(exampleGraph);
 function tickSpider(ms){
  if(!stations.length)return null;
  if(start===undefined)start=ms;
@@ -186,7 +178,7 @@ let w,h,dpr,yaw=-.28,pitch=-.12,targetZoom=1,zoom=1,selected=-1,hover=-1,drag=nu
 function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(1.65,devicePixelRatio||1);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener('resize',resize);resize();
 function pick(x,y){let i=-1,d=13*13;for(const p of coords){const v=(p.x-x)**2+(p.y-y)**2;if(v<=d){d=v;i=p.i}}return i}
-function select(i){selected=i;card.hidden=i<0;c.dataset.selected=String(i);if(i>=0){nm.textContent=pts[i].label;ds.textContent=pts[i].neighbors.length+' forbindelser · '+(pts[i].vault??'Prøvedata')}}
+function select(i){selected=i;card.hidden=true;c.dataset.selected=String(i);showNote(i);}
 function reset(){yaw=-.28;pitch=-.12;zoom=targetZoom=1;select(-1);c.dataset.zoom='1'}
 c.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!drag)return;const dx=mx-drag.x,dy=my-drag.y;drag.sum+=Math.abs(dx)+Math.abs(dy);if(!drag.orbit){drag.x=mx;drag.y=my;return}yaw+=dx*.008;pitch=Math.max(-1.45,Math.min(1.45,pitch+dy*.008));drag.x=mx;drag.y=my;c.dataset.orbit=String(yaw)});
 c.addEventListener('pointerleave',()=>{mx=my=-1});
@@ -196,7 +188,7 @@ c.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});c.addEven
 c.addEventListener('wheel',e=>{e.preventDefault();targetZoom=Math.min(2.6,Math.max(.5,targetZoom*Math.exp(-e.deltaY*.0011)));c.dataset.zoom=targetZoom.toFixed(3)},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='Escape')reset()});
 
-const desktopInputReady=false; let smoothX=0,smoothY=0,lastHandMove=0,demoSpeed=1,demoTime=0;const bar=document.createElement('div');bar.id='demo-controls';bar.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;color:#cdd3db;font:12px system-ui';document.body.appendChild(bar);
+const desktopInputReady=false; let smoothX=0,smoothY=0,lastHandMove=0,demoSpeed=1,demoTime=0;const bar=document.createElement('div');bar.id='demo-controls';bar.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;color:#cdd3db;font:12px system-ui;max-width:96vw;flex-wrap:wrap;justify-content:center;z-index:2';document.body.appendChild(bar);
 const named=document.createElement('span');named.textContent='LOKAL DEMO · KUN EKSEMPELDATA';named.style.letterSpacing='.1em';bar.appendChild(named);
 for(const [label,action] of [['1× tempo',b=>{demoSpeed=demoSpeed===4?1:4;b.textContent=demoSpeed+'× tempo';b.setAttribute('aria-pressed',String(demoSpeed===4))}],['Pause',b=>{demoSpeed=demoSpeed===0?1:0;b.textContent=demoSpeed?'Pause':'Fortsæt';b.setAttribute('aria-pressed',String(demoSpeed===0))}]]){
  const btn=document.createElement('button');btn.textContent=label;btn.type='button';btn.setAttribute('aria-pressed','false');btn.style.cssText='background:#282a31;color:#f0f3f5;border:1px solid #565d66;border-radius:6px;padding:5px 10px;cursor:pointer';btn.addEventListener('click',()=>action(btn));bar.appendChild(btn)
@@ -229,5 +221,132 @@ ctx.globalAlpha=1;ctx.font='12px system-ui';ctx.textBaseline='middle';const labe
 }
 demoTime+=elapsed*demoSpeed;const scan=tickSpider(demoTime);if(!moving){for(const q of coords)drawMark(q);spiderBody(scan,ms);}ctx.globalAlpha=1;c.dataset.ready=String(coords.length);
 }
+// User-selected local Markdown only. Browser CSP prohibits network requests.
+const page=document.body;
+let generation=0,selectedRead=0, localFiles=[];
+page.insertAdjacentHTML('beforeend',`<style>
+#reader{position:fixed;z-index:4;right:18px;top:82px;bottom:115px;width:min(470px,calc(100vw - 36px));padding:16px 21px;background:#1a222bf5;border:1px solid #536e7c;border-radius:12px;color:#e3eaf0;box-shadow:0 12px 48px #000b;overflow:auto;line-height:1.55}
+#reader[hidden]{display:none}#reader h1,#reader h2{margin:0 0 8px;line-height:1.24;overflow-wrap:anywhere}#reader h1{font-size:23px}#reader h2{font-size:17px}
+#reader .path{color:#a7bac8;overflow-wrap:anywhere;margin:0 0 12px}#reader header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#reader nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}#reader a,.vault-btn{background:#293847;color:#deeff7;border:1px solid #577287;border-radius:6px;padding:5px 9px;text-decoration:none;cursor:pointer;font:12px system-ui}
+#reader pre{padding:10px 12px;background:#101820;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Consolas,monospace}
+#reader p,#reader li{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:9px}#reader .note-link{border:0;background:#293847;color:#9be6f5;padding:1px 5px;border-radius:4px;cursor:pointer;font:inherit}
+#vault-state{flex-basis:100%;text-align:center;color:#a8c6d4;font-size:11px;max-width:min(600px,96vw)}#vault-browser{width:100%;margin-bottom:13px;background:#17222d;color:white;padding:7px;border-radius:6px;border:1px solid #567483}
+@media(max-width:600px){#reader{top:100px;bottom:120px;max-height:62vh}}
+</style><aside id="reader" hidden aria-label="Notevisning"><header><h1 id="note-title"></h1><button class="vault-btn" id="note-close" type="button" aria-label="Luk note">Luk</button></header><p class="path" id="note-path"></p><nav aria-label="Notevalg"><a id="open-obsidian" hidden>Åbn i Obsidian</a><button type="button" class="vault-btn" id="toggle-raw">Vis Markdown</button></nav><select id="vault-browser" aria-label="Find en note" hidden></select><article id="note-body" aria-live="polite"></article></aside>`);
+const $=q=>document.querySelector(q);
+const reader=$('#reader'), noteTitle=$('#note-title'), notePath=$('#note-path'), noteBody=$('#note-body'), obsidian=$('#open-obsidian'), raw=$('#toggle-raw'), browser=$('#vault-browser');
+let currentText='',asRaw=false,currentIndex=-1;
+function makeButton(label,action){
+ const b=document.createElement('button');b.type='button';b.className='vault-btn';b.textContent=label;b.addEventListener('click',action);return b;
+}
+const fileDialog=document.createElement('input');fileDialog.type='file';fileDialog.multiple=true;fileDialog.setAttribute('webkitdirectory','');fileDialog.hidden=true;page.appendChild(fileDialog);
+const vaultButton=makeButton('Vælg Obsidian-mappe',()=>fileDialog.click());
+const demoButton=makeButton('Tilbage til demo',restoreExample);demoButton.hidden=true;
+const browseButton=makeButton('Oversigt over noter',()=>{if(real.nodes.length)select(0)});
+const vaultState=document.createElement('span');vaultState.id='vault-state';vaultState.role='status';vaultState.textContent='Eksempelnoter · Åbn din egen mappe lokalt';
+bar.prepend(vaultButton,browseButton);bar.append(demoButton,vaultState);
+const MAX_NODES=450, MAX_INDEX=180000, MAX_READ=1000000;
+const canonical=p=>p.replace(/\.md$/i,'').normalize('NFC').toLocaleLowerCase();
+function linkResolver(nodes){
+ const exact=new Map(),base=new Map();
+ nodes.forEach((n,i)=>{const key=canonical(n.rel),short=key.split('/').pop();exact.set(key,i);base.set(short,base.has(short)?-1:i)});
+ return (from,input)=>{
+  if(typeof input!=='string')return -1;
+  let key=input.trim().split(/[|#]/)[0].trim();
+  if(!key||/^(?:[a-z][a-z+.-]*:|\/\/)/i.test(key))return -1;
+  try{key=decodeURIComponent(key)}catch{}
+  const absolute=key.startsWith('/');key=canonical(key.replace(/^\/+/, ''));
+  const parent=from.rel.split('/').slice(0,-1);
+  const local=(absolute?[]:parent).concat(key.split('/')).reduce((out,part)=>{if(part==='..')out.pop();else if(part&&part!=='.')out.push(part);return out},[]).join('/');
+  return exact.get(canonical(local))??exact.get(key)??base.get(key.split('/').pop())??-1;
+ };
+}
+let resolveLink=linkResolver(exampleGraph.nodes);
+async function loadFolder(files){
+ const id=++generation;
+ const imported=[...files].filter(f=>/\.md$/i.test(f.name)&&f.webkitRelativePath.split('/').slice(1).length>0&&!f.webkitRelativePath.split('/').slice(1).some(p=>p.startsWith('.')));
+ imported.sort((a,b)=>a.webkitRelativePath.localeCompare(b.webkitRelativePath,undefined,{numeric:true}));
+ if(!imported.length){vaultState.textContent='Ingen Markdown-noter i den valgte mappe. Den nuværende graf er beholdt.';return;}
+ const filesNow=imported.slice(0,MAX_NODES),vault=filesNow[0].webkitRelativePath.split('/')[0];
+ const nodes=filesNow.map(f=>({title:f.name.replace(/\.md$/i,''),vault,rel:f.webkitRelativePath.split('/').slice(1).join('/'),file:f}));
+ const resolve=linkResolver(nodes),seen=new Set(), links=[];
+ let failures=0;
+ vaultState.textContent='Læser forbindelser lokalt …';
+ for(let i=0;i<nodes.length;i+=18){
+  await Promise.all(nodes.slice(i,i+18).map(async (n,k)=>{
+   const a=i+k;
+   try{
+    const body=(await n.file.slice(0,MAX_INDEX).text()).replace(/(^|\n)(?:```|~~~)[^\n]*[\s\S]*?(?=\n(?:```|~~~)(?:\n|$))/g,'');
+    const written=[...body.matchAll(/\[\[([^\[\]\n]+)\]\]|\[[^\]\n]*\]\(<?([^\s)>]+?\.md)(?:#[^\s)>]*)?>?\)/gi)];
+    for(const l of written){const b=resolve(n,l[1]??l[2]);if(b<0||b===a)continue;const x=Math.min(a,b),y=Math.max(a,b),key=x+':'+y;if(!seen.has(key)){seen.add(key);links.push([x,y])}}
+   }catch{failures++}
+  }));
+  if(id!==generation)return;
+ }
+ if(id!==generation)return;
+ select(-1);localFiles=filesNow;resolveLink=resolve;
+ buildGraph({nodes,links});crawlerFeet.clear();demoTime=0;
+ reset();demoButton.hidden=false;
+ vaultState.textContent=nodes.length+' lokale noter · '+links.length+' forbindelser'+(imported.length>MAX_NODES?' · viser de første '+MAX_NODES+' af '+imported.length:'')+(failures?' · '+failures+' filer kunne ikke indekseres':'')+' · ikke uploadet';
+}
+function restoreExample(){
+ generation++;select(-1);localFiles=[];fileDialog.value='';resolveLink=linkResolver(exampleGraph.nodes);
+ buildGraph(exampleGraph);crawlerFeet.clear();demoTime=0;reset();demoButton.hidden=true;vaultState.textContent='Eksempelnoter · Åbn din egen mappe lokalt';
+}
+fileDialog.addEventListener('change',()=>loadFolder(fileDialog.files).catch(()=>{vaultState.textContent='Mappen kunne ikke læses. Prøv at vælge den igen.'}));
+function appendInline(parent,text,n){
+ let last=0;
+ for(const m of text.matchAll(/\[\[([^\[\]\n]+)\]\]/g)){
+  parent.append(document.createTextNode(text.slice(last,m.index)));
+  const target=resolveLink(n,m[1]),label=m[1].split('|').pop();
+  if(target>=0){const bt=makeButton(label,()=>select(target));bt.className='note-link';parent.appendChild(bt);}
+  else parent.append(document.createTextNode(label));
+  last=m.index+m[0].length;
+ }
+ parent.append(document.createTextNode(text.slice(last)));
+}
+function displayNote(){
+ noteBody.replaceChildren();if(currentIndex<0)return;
+ if(asRaw){const p=document.createElement('pre');p.textContent=currentText;noteBody.appendChild(p);return;}
+ const n=real.nodes[currentIndex], lines=currentText.split(/\r?\n/);let code=null,list=null;
+ let batch=[];
+ const flush=()=>{if(batch.length){const el=document.createElement('p');appendInline(el,batch.join('\n'),n);noteBody.appendChild(el);batch=[]}};
+ for(const row of lines){
+  if(/^\s*```/.test(row)){flush();list=null;if(code){noteBody.appendChild(code);code=null}else code=document.createElement('pre');continue;}
+  if(code){code.append(document.createTextNode(row+'\n'));continue}
+  const heading=row.match(/^\s{0,3}#{1,6}\s+(.+)/),item=row.match(/^\s*(?:[-*+] |\d+\. )(.+)/);
+  if(heading){flush();list=null;const el=document.createElement('h2');appendInline(el,heading[1],n);noteBody.appendChild(el);continue;}
+  if(item){flush();if(!list){list=document.createElement('ul');noteBody.appendChild(list)}const li=document.createElement('li');appendInline(li,item[1],n);list.appendChild(li);continue}
+  list=null;
+  if(!row.trim())flush();else batch.push(row);
+ }
+ flush();if(code)noteBody.appendChild(code);
+}
+async function showNote(i){
+ const serial=++selectedRead;currentIndex=i;
+ if(i<0){reader.hidden=true;noteBody.replaceChildren();currentText='';obsidian.hidden=true;obsidian.removeAttribute('href');return;}
+ const n=real.nodes[i];if(!n)return;
+ asRaw=false;raw.textContent='Vis Markdown';reader.hidden=false;
+ noteTitle.textContent=n.title;notePath.textContent=n.file?n.rel:'Fiktiv note · '+n.vault;
+ browser.hidden=false;
+ if(browser.dataset.version!==String(generation)||!browser.options.length){
+  browser.replaceChildren(...real.nodes.map((item,k)=>new Option(item.title,String(k))));
+  browser.dataset.version=String(generation);
+ }
+ browser.value=String(i);obsidian.hidden=!n.file;
+ if(n.file)obsidian.href='obsidian://open?'+new URLSearchParams({vault:n.vault,file:n.rel}).toString().replace(/\+/g,'%20');
+ else obsidian.removeAttribute('href');
+ noteBody.textContent='Læser noten …';
+ try{
+  const result=n.file?await n.file.slice(0,MAX_READ).text():`# ${n.title}\n\nDette er en opdigtet note i Stjernevæv-demoen. Vælg din egen Obsidian-mappe for at læse dine noter lokalt.\n\n## Forbundne eksempler\n${pts[i].neighbors.map(j=>'- [['+real.nodes[j].rel+ '|' +real.nodes[j].title+']]').join('\n')}`;
+  if(serial!==selectedRead)return;
+  currentText=result+(n.file&&n.file.size>MAX_READ?'\n\n[Visningen er afkortet. Åbn hele filen i Obsidian.]':'');displayNote();
+ }catch{if(serial===selectedRead){currentText='';noteBody.textContent='Filen kunne ikke læses. Åbn den i Obsidian eller vælg mappen igen.'}}
+}
+$('#note-close').addEventListener('click',()=>select(-1));
+browser.addEventListener('change',()=>select(Number(browser.value)));
+raw.addEventListener('click',()=>{asRaw=!asRaw;raw.textContent=asRaw?'Vis som note':'Vis Markdown';displayNote()});
+
 draw(performance.now()+36);
 </script></html>
