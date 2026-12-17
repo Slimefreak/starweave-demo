@@ -1,0 +1,233 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stjernevæv · Interaktiv 3D-baggrund</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#1c1c1c;color:#d4d4d4;font:13px system-ui}canvas{display:block;width:100vw;height:100vh;cursor:grab;touch-action:none}canvas.drag{cursor:grabbing}#help{position:fixed;left:50%;bottom:23px;transform:translateX(-50%);text-align:center;pointer-events:none;color:#c0c3c6;font-size:11px;line-height:1.35;white-space:nowrap;padding:7px 13px;border:1px solid #ffffff0f;border-radius:8px;background:#1a1b1dba}#help strong{font-weight:550;letter-spacing:.13em;color:#d0d0d0}#card{position:fixed;left:25px;bottom:22px;padding:12px 15px;border:1px solid #52575f;border-radius:8px;background:#1c1e22e8;pointer-events:none;max-width:70vw}#card[hidden]{display:none}#card b{display:block;color:#ece9e2;margin-bottom:3px}#card span{color:#b6b9bf}
+</style><canvas id="scene" aria-label="Interaktiv 3D-graf"></canvas><div id="help"><strong>STJERNEVÆV</strong><br>Træk: drej · Rul: zoom · Klik: vælg</div><div id="card" hidden><b id="name"></b><span id="desc"></span></div>
+<script>window.OBSIDIAN_GRAPH={"nodes":[{"title":"Skitser","vault":"VÆRKSTED","rel":"Skitser/Skitser.md"},{"title":"Lysstudie","vault":"VÆRKSTED","rel":"Skitser/Lysstudie.md"},{"title":"Vindkort","vault":"VÆRKSTED","rel":"Skitser/Vindkort.md"},{"title":"Formprøver","vault":"VÆRKSTED","rel":"Skitser/Formprøver.md"},{"title":"Idébank","vault":"VÆRKSTED","rel":"Skitser/Idébank.md"},{"title":"Strukturer","vault":"VÆRKSTED","rel":"Skitser/Strukturer.md"},{"title":"Mønstre","vault":"VÆRKSTED","rel":"Skitser/Mønstre.md"},{"title":"Farver","vault":"VÆRKSTED","rel":"Skitser/Farver.md"},{"title":"Bevægelser","vault":"VÆRKSTED","rel":"Skitser/Bevægelser.md"},{"title":"Maskiner","vault":"VÆRKSTED","rel":"Skitser/Maskiner.md"},{"title":"Robotben","vault":"VÆRKSTED","rel":"Skitser/Robotben.md"},{"title":"Lasertest","vault":"VÆRKSTED","rel":"Skitser/Lasertest.md"},{"title":"Prototyper","vault":"VÆRKSTED","rel":"Prototyper/Prototyper.md"},{"title":"Dockingstation","vault":"VÆRKSTED","rel":"Prototyper/Dockingstation.md"},{"title":"Optisk sensor","vault":"VÆRKSTED","rel":"Prototyper/Optisk sensor.md"},{"title":"Vejviser","vault":"VÆRKSTED","rel":"Prototyper/Vejviser.md"},{"title":"Støjfilter","vault":"VÆRKSTED","rel":"Prototyper/Støjfilter.md"},{"title":"Banekort","vault":"VÆRKSTED","rel":"Prototyper/Banekort.md"},{"title":"Kontrolpanel","vault":"VÆRKSTED","rel":"Prototyper/Kontrolpanel.md"},{"title":"Moduler","vault":"VÆRKSTED","rel":"Prototyper/Moduler.md"},{"title":"Interaktion","vault":"VÆRKSTED","rel":"Prototyper/Interaktion.md"},{"title":"Brugerprøve","vault":"VÆRKSTED","rel":"Prototyper/Brugerprøve.md"},{"title":"Materialer","vault":"VÆRKSTED","rel":"Prototyper/Materialer.md"},{"title":"Skærmtest","vault":"VÆRKSTED","rel":"Prototyper/Skærmtest.md"},{"title":"Noter","vault":"VÆRKSTED","rel":"Noter/Noter.md"},{"title":"Værktøjskasse","vault":"VÆRKSTED","rel":"Noter/Værktøjskasse.md"},{"title":"Referencer","vault":"VÆRKSTED","rel":"Noter/Referencer.md"},{"title":"Kamerabaner","vault":"VÆRKSTED","rel":"Noter/Kamerabaner.md"},{"title":"Designbeslutninger","vault":"VÆRKSTED","rel":"Noter/Designbeslutninger.md"},{"title":"Farvepalette","vault":"VÆRKSTED","rel":"Noter/Farvepalette.md"},{"title":"Dimensioner","vault":"VÆRKSTED","rel":"Noter/Dimensioner.md"},{"title":"Arbejdsgang","vault":"VÆRKSTED","rel":"Noter/Arbejdsgang.md"},{"title":"Lydforsøg","vault":"VÆRKSTED","rel":"Noter/Lydforsøg.md"},{"title":"Afprøvning","vault":"VÆRKSTED","rel":"Noter/Afprøvning.md"},{"title":"Punktnet","vault":"VÆRKSTED","rel":"Noter/Punktnet.md"},{"title":"Bogmærker","vault":"VÆRKSTED","rel":"Noter/Bogmærker.md"},{"title":"Stjernekort","vault":"OBSERVATORIUM","rel":"Stjernekort/Stjernekort.md"},{"title":"Polarstjerne","vault":"OBSERVATORIUM","rel":"Stjernekort/Polarstjerne.md"},{"title":"Stjernehob","vault":"OBSERVATORIUM","rel":"Stjernekort/Stjernehob.md"},{"title":"Månebane","vault":"OBSERVATORIUM","rel":"Stjernekort/Månebane.md"},{"title":"Nordlys","vault":"OBSERVATORIUM","rel":"Stjernekort/Nordlys.md"},{"title":"Orion","vault":"OBSERVATORIUM","rel":"Stjernekort/Orion.md"},{"title":"Komethale","vault":"OBSERVATORIUM","rel":"Stjernekort/Komethale.md"},{"title":"Månefaser","vault":"OBSERVATORIUM","rel":"Stjernekort/Månefaser.md"},{"title":"Satellit","vault":"OBSERVATORIUM","rel":"Stjernekort/Satellit.md"},{"title":"Vinkelmål","vault":"OBSERVATORIUM","rel":"Stjernekort/Vinkelmål.md"},{"title":"Spiralgalakse","vault":"OBSERVATORIUM","rel":"Stjernekort/Spiralgalakse.md"},{"title":"Asteroider","vault":"OBSERVATORIUM","rel":"Stjernekort/Asteroider.md"},{"title":"Logbog","vault":"OBSERVATORIUM","rel":"Logbog/Logbog.md"},{"title":"Mørketid","vault":"OBSERVATORIUM","rel":"Logbog/Mørketid.md"},{"title":"Klar himmel","vault":"OBSERVATORIUM","rel":"Logbog/Klar himmel.md"},{"title":"Vejrnotater","vault":"OBSERVATORIUM","rel":"Logbog/Vejrnotater.md"},{"title":"Skydække","vault":"OBSERVATORIUM","rel":"Logbog/Skydække.md"},{"title":"Kalibrering","vault":"OBSERVATORIUM","rel":"Logbog/Kalibrering.md"},{"title":"Lange optagelser","vault":"OBSERVATORIUM","rel":"Logbog/Lange optagelser.md"},{"title":"Teleskop","vault":"OBSERVATORIUM","rel":"Logbog/Teleskop.md"},{"title":"Natsyn","vault":"OBSERVATORIUM","rel":"Logbog/Natsyn.md"},{"title":"Fokuspunkt","vault":"OBSERVATORIUM","rel":"Logbog/Fokuspunkt.md"},{"title":"Horisont","vault":"OBSERVATORIUM","rel":"Logbog/Horisont.md"},{"title":"Måledata","vault":"OBSERVATORIUM","rel":"Logbog/Måledata.md"},{"title":"Arkiv","vault":"OBSERVATORIUM","rel":"Arkiv/Arkiv.md"},{"title":"Januar","vault":"OBSERVATORIUM","rel":"Arkiv/Januar.md"},{"title":"Februar","vault":"OBSERVATORIUM","rel":"Arkiv/Februar.md"},{"title":"Marts","vault":"OBSERVATORIUM","rel":"Arkiv/Marts.md"},{"title":"April","vault":"OBSERVATORIUM","rel":"Arkiv/April.md"},{"title":"Maj","vault":"OBSERVATORIUM","rel":"Arkiv/Maj.md"},{"title":"Juni","vault":"OBSERVATORIUM","rel":"Arkiv/Juni.md"},{"title":"Juli","vault":"OBSERVATORIUM","rel":"Arkiv/Juli.md"},{"title":"August","vault":"OBSERVATORIUM","rel":"Arkiv/August.md"},{"title":"September","vault":"OBSERVATORIUM","rel":"Arkiv/September.md"},{"title":"Oktober","vault":"OBSERVATORIUM","rel":"Arkiv/Oktober.md"},{"title":"November","vault":"OBSERVATORIUM","rel":"Arkiv/November.md"},{"title":"December","vault":"OBSERVATORIUM","rel":"Arkiv/December.md"}],"links":[[0,1],[0,2],[1,2],[0,3],[0,4],[3,4],[0,5],[4,5],[0,6],[0,7],[6,7],[0,8],[7,8],[4,8],[0,9],[0,10],[9,10],[0,11],[10,11],[12,13],[12,14],[13,14],[12,15],[12,16],[15,16],[12,17],[16,17],[12,18],[12,19],[18,19],[12,20],[19,20],[16,20],[12,21],[12,22],[21,22],[12,23],[22,23],[24,25],[24,26],[25,26],[24,27],[24,28],[27,28],[24,29],[28,29],[24,30],[24,31],[30,31],[24,32],[31,32],[28,32],[24,33],[24,34],[33,34],[24,35],[34,35],[0,12],[0,24],[16,27],[36,37],[36,38],[37,38],[36,39],[36,40],[39,40],[36,41],[40,41],[36,42],[36,43],[42,43],[36,44],[43,44],[40,44],[36,45],[36,46],[45,46],[36,47],[46,47],[48,49],[48,50],[49,50],[48,51],[48,52],[51,52],[48,53],[52,53],[48,54],[48,55],[54,55],[48,56],[55,56],[52,56],[48,57],[48,58],[57,58],[48,59],[58,59],[60,61],[60,62],[61,62],[60,63],[60,64],[63,64],[60,65],[64,65],[60,66],[60,67],[66,67],[60,68],[67,68],[64,68],[60,69],[60,70],[69,70],[60,71],[70,71],[60,72],[68,72],[36,48],[36,60],[52,63],[2,39],[14,51],[26,63]]};</script>
+<script>
+'use strict';
+const c=document.querySelector('#scene'),ctx=c.getContext('2d',{alpha:false});
+const card=document.querySelector('#card'), nm=document.querySelector('#name'), ds=document.querySelector('#desc');
+let seed=24192;
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/4294967296}
+function v(){const z=rand()*2-1,t=rand()*6.2831853,r=Math.sqrt(1-z*z);return [r*Math.cos(t),r*Math.sin(t),z]}
+const pts=[],links=[],present=new Set(); const palette={VÆRKSTED:{rgb:'78,213,216',node:'#5ed8dc',light:'#b2f6f7'},OBSERVATORIUM:{rgb:'243,174,88',node:'#f4b65f',light:'#ffe0a2'},fallback:{rgb:'178,178,178',node:'#d7d7d7',light:'#f1f1f1'}}; const shade=p=>palette[p.vault]??palette.fallback;
+function node(x,y,z,kind,grp,label){let i=pts.length;pts.push({i,x,y,z,kind,grp,label,neighbors:[],phase:rand()*6.28,alpha:rand()*.28+.64});return i}
+function line(a,b){if(a===b)return;const k=[Math.min(a,b),Math.max(a,b)].join(':');if(present.has(k))return;present.add(k);links.push([a,b]);pts[a].neighbors.push(b);pts[b].neighbors.push(a)}
+const real=window.OBSIDIAN_GRAPH;
+if(real?.nodes?.length){
+const anchors=new Map();
+const groupNames=[...new Set(real.nodes.map(n=>n.vault+'/'+(n.rel.includes('/')?n.rel.split('/')[0]:'Notes')))];
+const vaultSizes={}; groupNames.forEach(g=>{const name=g.split('/')[0];vaultSizes[name]=(vaultSizes[name]||0)+1});
+const cursor={};
+for(const group of groupNames){const g=group.split('/')[0],i=cursor[g]??0;cursor[g]=i+1;const a=i*6.28318/Math.max(3,vaultSizes[g])-.63;anchors.set(group,[(g==='VÆRKSTED'?-.36:.36)+Math.cos(a)*.23,Math.sin(a)*.38,Math.sin(a*1.6)*.18]);}
+real.nodes.forEach(n=>{const [cx,cy,cz]=anchors.get(n.vault+'/'+(n.rel.includes('/')?n.rel.split('/')[0]:'Notes'));const [x,y,z]=v();const k=.12+rand()*.16;const i=node(cx+x*k,cy+y*k,cz+z*k,0,0,n.title);Object.assign(pts[i],{vault:n.vault,rel:n.rel,anchor:[cx,cy,cz]});});
+for(const e of real.links){if(Array.isArray(e)&&Number.isInteger(e[0])&&Number.isInteger(e[1])&&pts[e[0]]&&pts[e[1]])line(e[0],e[1]);}
+for(const p of pts){p.kind=p.neighbors.length>=6?2:0;p.grp=p.neighbors.length>=12?2:0;}
+for(let step=0;step<110;step++){
+ const speed=.7-step*.004;
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+ const a=pts[i],b=pts[j],x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,d=x*x+y*y+z*z+.0015,k=Math.min(.09,.00025/d)*speed;
+ a.x-=x*k;a.y-=y*k;a.z-=z*k;b.x+=x*k;b.y+=y*k;b.z+=z*k;
+ }
+ for(const [i,j] of links){const a=pts[i],b=pts[j],x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;const d=Math.sqrt(x*x+y*y+z*z)+.001,k=(1-.17/d)*.018*speed;
+ a.x+=x*k;a.y+=y*k;a.z+=z*k;b.x-=x*k;b.y-=y*k;b.z-=z*k;}
+ for(const p of pts){p.x+=(p.anchor[0]-p.x)*.028*speed;p.y+=(p.anchor[1]-p.y)*.028*speed;p.z+=(p.anchor[2]-p.z)*.028*speed;}
+}
+document.querySelector('#help strong').textContent='STJERNEVÆV DEMO · '+pts.length+' NOTER'; document.querySelector('#help').insertAdjacentHTML('beforeend','<br><span style="color:#7ee8e9">● VÆRKSTED</span> &nbsp; <span style="color:#ffcb85">● OBSERVATORIUM</span>');
+}else{
+const groups=[[-.50,-.34,.04,27,.27],[-.05,-.56,.00,23,.21],[.53,-.04,.16,39,.235],[-.57,.14,.08,27,.24],[-.12,.01,-.02,24,.24],[-.33,.50,-.06,22,.20],[.14,.44,.12,29,.235],[.48,.47,-.15,21,.19],[.62,-.42,-.22,15,.14]];
+const names=['Idéer','Projekter','Vidensbase','Research','Noter','Arkiv','Planer','Links','Udkast'];
+const hubs=[];
+groups.forEach(([x,y,z,n,r],g)=>{
+const h=node(x,y,z,2,g,names[g]);hubs.push(h);const ids=[];
+for(let j=0;j<n;j++){const [dx,dy,dz]=v(), radius=r*(.25+.75*Math.cbrt(rand()));const a=node(x+dx*radius,y+dy*radius,z+dz*radius*.83,0,g,names[g]+' · '+String(j+1).padStart(2,'0'));ids.push(a);if(rand()<(g===2?.94:.60))line(h,a)}
+for(const a of ids){const p=pts[a];const near=ids.filter(i=>i!==a).sort((i,j)=>dist(p,pts[i])-dist(p,pts[j]));if(rand()<.77)line(a,near[0]);if(rand()<.29&&g!==2)line(a,near[1])}
+});
+function dist(a,b){return (a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2}
+for(const [a,b] of [[0,1],[0,3],[0,4],[1,4],[4,2],[4,5],[4,6],[3,5],[2,8],[6,7],[2,7]])line(hubs[a],hubs[b]);
+for(let j=0;j<125;j++){const [x,y,z]=v(),r=.68+rand()*.35;if(Math.abs(z)>.85&&rand()<.4)continue;const a=node(x*r,y*r,z*r*.63,0,-1,'Løs idé '+(j+1));if(rand()<.32){const near=hubs.slice().sort((i,k)=>dist(pts[a],pts[i])-dist(pts[a],pts[k]))[0];line(a,near)}}
+}
+'use strict';
+const priority=[...pts].sort((a,b)=>b.neighbors.length-a.neighbors.length||a.i-b.i);
+const main=[], usedVault=new Set();
+for(const p of priority){if(p.vault&&!usedVault.has(p.vault)&&main.length<3){main.push(p);usedVault.add(p.vault)}}
+for(const p of priority){if(main.length===3)break;if(!main.includes(p))main.push(p)}
+const mainTones=[
+ {node:'#45e6e2',light:'#bafef9',rgb:'69,230,226',label:'Turkis'},
+ {node:'#ffb347',light:'#ffe2a6',rgb:'255,179,71',label:'Gylden'},
+ {node:'#c77bff',light:'#edd4ff',rgb:'199,123,255',label:'Violet'}
+];
+const hubs3=new Map(main.map((p,i)=>[p.i,mainTones[i]]));
+const priorityRoute=[...pts].sort((a,b)=>b.neighbors.length-a.neighbors.length||a.i-b.i);
+const route=[], regions=main.map(p=>({root:p.i,branches:[],cursor:0}));
+function graphDistances(root){
+ const d=new Map([[root,0]]),q=[root];
+ for(let k=0;k<q.length;k++)for(const n of pts[q[k]].neighbors){if(!d.has(n)){d.set(n,d.get(q[k])+1);q.push(n)}}
+ return d;
+}
+const distances=main.map(p=>graphDistances(p.i));
+for(const p of priorityRoute){
+ if(main.includes(p))continue;
+ let best=0,score=Infinity;
+ for(let j=0;j<main.length;j++){const v=distances[j].has(p.i)?distances[j].get(p.i):100+(p.x-main[j].x)**2+(p.y-main[j].y)**2+(p.z-main[j].z)**2;
+ if(v<score){score=v;best=j}}
+ regions[best].branches.push(p.i);
+}
+for(const reg of regions){
+ reg.branches.sort((a,b)=>(distances[regions.indexOf(reg)].get(a)??100)-(distances[regions.indexOf(reg)].get(b)??100)||a-b);
+}
+do{
+ for(const reg of regions){
+  route.push(reg.root);
+  for(let i=0;i<5&&reg.cursor<reg.branches.length;i++)route.push(reg.branches[reg.cursor++]);
+ }
+}while(regions.some(r=>r.cursor<r.branches.length));
+const panel=document.querySelector('#help');
+panel.insertAdjacentHTML('beforeend','<div id="hub-legend" style="opacity:.9"><span style="color:#45e6e2">◆</span> &nbsp;<span style="color:#ffb347">◆</span> &nbsp;<span style="color:#c77bff">◆</span> &nbsp;Tre hovednoder</div><div id="crawl-status" style="color:#bad6be"></div>');
+const statusEl=document.querySelector('#crawl-status');
+const marks=new Set(), issueNodes=new Set();
+let badEdges=0;
+if(real?.links){for(const e of real.links){
+ if(!Array.isArray(e)||e.length!==2||!Number.isInteger(e[0])||!Number.isInteger(e[1])||!pts[e[0]]||!pts[e[1]]||e[0]===e[1]){
+  badEdges++;if(pts[e?.[0]])issueNodes.add(e[0]);if(pts[e?.[1]])issueNodes.add(e[1]);
+ }
+}}
+for(const p of pts){if(!p.label||p.neighbors.some(n=>!pts[n]?.neighbors.includes(p.i)))issueNodes.add(p.i)}
+let start,stepNow=-1,cycle=-1,reports=0;
+const walkMs=6700, scanMs=2350, hold=7800;
+const stations=[], planned=new Set();let crawlDuration=0;
+for(let i=0;i<route.length;i++){
+ const id=route[i], fresh=!planned.has(id), pause=hubs3.has(id)?(fresh?3600:2450):(fresh?scanMs:220);
+ planned.add(id);
+ const next=route[Math.min(i+1,route.length-1)],p1=pts[id],p2=pts[next];const length=Math.hypot((p2.x-p1.x)*920,(p2.y-p1.y)*630,(p2.z-p1.z)*450);const walk=Math.min(26000,Math.max(walkMs,length*21));stations.push({id,next,begin:crawlDuration,pause,fresh,walk});
+ crawlDuration+=pause+(i===route.length-1?0:walk);
+}
+let markerUpdates=-1;
+function tickSpider(ms){
+ if(!stations.length)return null;
+ if(start===undefined)start=ms;
+ const age=Math.max(0,ms-start), turn=Math.floor(age/(crawlDuration+hold)), t=age%(crawlDuration+hold);
+ if(cycle!==turn){cycle=turn;stepNow=-1;reports=0;marks.clear();markerUpdates=-1}
+ while(stepNow+1<stations.length&&stations[stepNow+1].begin<=t)stepNow++;
+ const s=stations[Math.max(0,stepNow)], local=t-s.begin;
+ if(markerUpdates!==stepNow||local>=s.pause){
+  const limit=local>=s.pause?stepNow:stepNow-1;
+  for(let i=markerUpdates+1;i<=limit;i++){
+   const k=stations[i];if(k.fresh){marks.add(k.id);if(issueNodes.has(k.id))reports++}
+  }
+  markerUpdates=Math.max(markerUpdates,limit);
+  const problems=reports+badEdges;
+  statusEl.textContent=(marks.size===pts.length?'Tjek færdigt':(local<s.pause&&s.fresh?'Scanner node':'Robotten tjekker'))+' · '+marks.size+'/'+pts.length+' · '+(problems?problems+' fejlmarkeringer':'ingen fejl i grafen');
+  statusEl.style.color=problems?'#ffbd99':'#bad6be';
+  c.dataset.scanChecked=String(marks.size);c.dataset.scanErrors=String(problems);
+ }
+ const scanning=(s.fresh||hubs3.has(s.id))&&local<s.pause;
+ c.dataset.laser=scanning?'on':'off';
+ return {a:s.id,b:s.next,f:Math.min(1,Math.max(0,(local-s.pause)/s.walk)),scan:scanning,fresh:s.fresh||hubs3.has(s.id),scanProgress:Math.max(0,Math.min(1,local/s.pause)),bridge:s.id!==s.next&&!pts[s.id].neighbors.includes(s.next)};
+}
+const walker={last:0,x:0,y:0,dx:1,dy:0,heading:0,step:0};
+const crawlerFeet=new Map();
+function spiderBody(scan,ms){
+ if(!scan)return;
+ const a=coords[scan.a],b=coords[scan.b];if(!a||!b)return;
+ const u=scan.f, eased=u*u*(3-2*u), ease=.72*u+.28*eased;
+ const heading=Math.hypot(b.x-a.x,b.y-a.y)>5?Math.atan2(b.y-a.y,b.x-a.x):walker.heading;
+ const retreat=scan.scan?39*Math.min(1,scan.scanProgress*8):scan.fresh?39*Math.max(0,1-scan.f*8):0;
+ const x=a.x+(b.x-a.x)*ease-Math.cos(heading)*retreat,y=a.y+(b.y-a.y)*ease-Math.sin(heading)*retreat;
+ const elapsed=walker.last?Math.max(1,Math.min(60,ms-walker.last)):31;
+ const speed=walker.last?Math.min(40,Math.hypot(x-walker.x,y-walker.y)):0;
+ walker.last=ms;walker.x=x;walker.y=y;
+ walker.heading+=Math.atan2(Math.sin(heading-walker.heading),Math.cos(heading-walker.heading))*(1-Math.exp(-elapsed/140));
+ if(!reduced){walker.step+=speed/30;}
+ const ca=Math.cos(walker.heading),sa=Math.sin(walker.heading),size=.5*Math.max(.82,Math.min(1.3,innerHeight/930));
+ const pt=(f,s)=>[x+(f*ca-s*sa)*size,y+(f*sa+s*ca)*size];
+ function stroke(color,width,points){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();points.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.stroke();}
+ function dot(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.fill();}
+ ctx.save();ctx.globalAlpha=1;
+ if(scan.bridge){ctx.setLineDash([2,5]);stroke('#ffa1dc70',1,[[a.x,a.y],[b.x,b.y]]);ctx.setLineDash([]);}
+ for(const side of [-1,1]) for(let j=0;j<4;j++){
+  const id=side+':'+j, phase=walker.step+(j%2)*.5+(side===1?.5:0), cycle=Math.floor(phase), f=phase-cycle;
+  const hip=pt(-11+j*5.7,side*(3.3+(j%2))), neutral=pt(-32+j*18,side*(24+((j+1)%2)*7));
+  let leg=crawlerFeet.get(id);
+  if(!leg||Math.hypot(leg.anchor[0]-hip[0],leg.anchor[1]-hip[1])>76*size){leg={anchor:neutral,cycle,from:neutral};crawlerFeet.set(id,leg)}
+  if(leg.cycle!==cycle){leg.from=leg.anchor;leg.anchor=neutral;leg.cycle=cycle}
+  const move=Math.min(1,f/.34), e=move*move*(3-2*move);
+  const foot=[leg.from[0]+(leg.anchor[0]-leg.from[0])*e,leg.from[1]+(leg.anchor[1]-leg.from[1])*e];
+  const vx=foot[0]-hip[0],vy=foot[1]-hip[1],d=Math.max(1,Math.hypot(vx,vy));
+  const bow=side*(j<2?1:-1)*Math.max(2,Math.min(15,18-d*.17))*size;
+  const knee=[hip[0]+vx*.51-vy/d*bow,hip[1]+vy*.51+vx/d*bow];
+  const hinge=[hip[0]+(knee[0]-hip[0])*.42,hip[1]+(knee[1]-hip[1])*.42];
+  ctx.shadowColor=side===1?'#f978cb':'#70edc4';ctx.shadowBlur=4;
+  stroke(side===1?'#e796cd':'#88d4c6',1.22,[hip,hinge,knee]);
+  stroke(side===1?'#f4badc':'#b8e4d7',.96,[knee,foot]);
+  ctx.shadowBlur=0;dot(knee,1.9,side===1?'#ffc9ef':'#b3ffdb');dot(hinge,1.35,'#9dacbe');
+  if(move>=1){stroke(side===1?'#ff88d8':'#7df4c8',1.25,[[foot[0]-2,foot[1]],[foot[0]+2,foot[1]]]);}
+ }
+ const body=[pt(-12,-4),pt(-7,-6),pt(7,-6),pt(13,-3),pt(13,3),pt(7,6),pt(-7,6),pt(-12,4),pt(-12,-4)];
+ ctx.fillStyle='#192532';ctx.beginPath();body.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.fill();stroke('#a5d6d4',1.1,body);stroke('#f3afd3',1.2,[pt(-7,-3),pt(6,-3)]);dot(pt(9,0),2.3,'#9efae3');
+ if(scan.scan){
+  const q=scan.scanProgress,sweep=Math.sin(q*Math.PI*2)*4.5;
+  ctx.globalCompositeOperation='screen';ctx.shadowColor='#ff43b6';ctx.shadowBlur=11;
+  stroke('#ff51bc9e',4,[pt(13,0),[a.x,a.y+sweep]]);ctx.shadowBlur=0;stroke('#fdf4ff',1,[pt(13,0),[a.x,a.y+sweep]]);
+  ctx.strokeStyle='#ff84cf';ctx.lineWidth=1;ctx.beginPath();ctx.arc(a.x,a.y,6+q*12,0,Math.PI*2);ctx.stroke();dot([a.x,a.y+sweep],1.6,'#ffd7fa');
+ }
+ ctx.restore();
+}
+function drawMark(q){
+ if(!marks.has(q.i))return;
+ const issue=issueNodes.has(q.i);
+ ctx.save();ctx.globalAlpha=.74;ctx.strokeStyle=issue?'#ff966f':'#a0e3aa';ctx.lineWidth=1;ctx.beginPath();
+ if(issue){ctx.moveTo(q.x+4,q.y-7);ctx.lineTo(q.x+8,q.y-3);ctx.moveTo(q.x+8,q.y-7);ctx.lineTo(q.x+4,q.y-3)}
+ else{ctx.moveTo(q.x+3,q.y-5);ctx.lineTo(q.x+5,q.y-3);ctx.lineTo(q.x+9,q.y-7)}
+ ctx.stroke();ctx.restore();
+}
+
+let w,h,dpr,yaw=-.28,pitch=-.12,targetZoom=1,zoom=1,selected=-1,hover=-1,drag=null,coords=[],mx=-1,my=-1,last=0;
+function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(1.65,devicePixelRatio||1);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function pick(x,y){let i=-1,d=13*13;for(const p of coords){const v=(p.x-x)**2+(p.y-y)**2;if(v<=d){d=v;i=p.i}}return i}
+function select(i){selected=i;card.hidden=i<0;c.dataset.selected=String(i);if(i>=0){nm.textContent=pts[i].label;ds.textContent=pts[i].neighbors.length+' forbindelser · '+(pts[i].vault??'Prøvedata')}}
+function reset(){yaw=-.28;pitch=-.12;zoom=targetZoom=1;select(-1);c.dataset.zoom='1'}
+c.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!drag)return;const dx=mx-drag.x,dy=my-drag.y;drag.sum+=Math.abs(dx)+Math.abs(dy);if(!drag.orbit){drag.x=mx;drag.y=my;return}yaw+=dx*.008;pitch=Math.max(-1.45,Math.min(1.45,pitch+dy*.008));drag.x=mx;drag.y=my;c.dataset.orbit=String(yaw)});
+c.addEventListener('pointerleave',()=>{mx=my=-1});
+c.addEventListener('pointerdown',e=>{if(e.button!==0&&e.button!==1)return;drag={x:e.clientX,y:e.clientY,sum:0,button:e.button,orbit:!desktopInputReady};if(e.button===1)e.preventDefault();if(drag.orbit)c.classList.add('drag');try{c.setPointerCapture?.(e.pointerId)}catch{}});
+c.addEventListener('pointerup',e=>{if(drag&&drag.button===0&&drag.sum<6){const n=pick(e.clientX,e.clientY);select(n===selected?-1:n)}drag=null;c.classList.remove('drag')});
+c.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});c.addEventListener('pointercancel',()=>{drag=null;c.classList.remove('drag')});c.addEventListener('dblclick',reset);
+c.addEventListener('wheel',e=>{e.preventDefault();targetZoom=Math.min(2.6,Math.max(.5,targetZoom*Math.exp(-e.deltaY*.0011)));c.dataset.zoom=targetZoom.toFixed(3)},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='Escape')reset()});
+
+const desktopInputReady=false; let smoothX=0,smoothY=0,lastHandMove=0,demoSpeed=1,demoTime=0;const bar=document.createElement('div');bar.id='demo-controls';bar.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;color:#cdd3db;font:12px system-ui';document.body.appendChild(bar);
+const named=document.createElement('span');named.textContent='LOKAL DEMO · KUN EKSEMPELDATA';named.style.letterSpacing='.1em';bar.appendChild(named);
+for(const [label,action] of [['1× tempo',b=>{demoSpeed=demoSpeed===4?1:4;b.textContent=demoSpeed+'× tempo';b.setAttribute('aria-pressed',String(demoSpeed===4))}],['Pause',b=>{demoSpeed=demoSpeed===0?1:0;b.textContent=demoSpeed?'Pause':'Fortsæt';b.setAttribute('aria-pressed',String(demoSpeed===0))}]]){
+ const btn=document.createElement('button');btn.textContent=label;btn.type='button';btn.setAttribute('aria-pressed','false');btn.style.cssText='background:#282a31;color:#f0f3f5;border:1px solid #565d66;border-radius:6px;padding:5px 10px;cursor:pointer';btn.addEventListener('click',()=>action(btn));bar.appendChild(btn)
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(ms){
+requestAnimationFrame(draw);const moving=performance.now()-lastHandMove<230;if(ms-last<(moving?12:28))return;
+const elapsed=Math.min(55,ms-last);last=ms;
+const k=1-Math.exp(-elapsed/27);yaw+=smoothX*k;smoothX*=1-k;pitch=Math.max(-1.45,Math.min(1.45,pitch+smoothY*k));smoothY*=1-k;if(!drag&&!reduced&&selected<0&&performance.now()-lastHandMove>1300)yaw+=elapsed*.000060;
+zoom+=(targetZoom-zoom)*.18;
+const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+const centerX=w*.5,centerY=h*.465;
+ ctx.fillStyle='#1c1c1c';ctx.fillRect(0,0,w,h);
+ const projected=pts.map(p=>{const f=reduced?0:Math.sin(ms*.00045+p.phase)*.008;const a=p.x*cy+(p.z+f)*sy,b=(p.z+f)*cy-p.x*sy,y=p.y*cp-b*sp,z=p.y*sp+b*cp;const s=3.45/(3.45-z);return {i:p.i,x:a*s,y:y*s,z,s}});
+ const xs=projected.map(p=>p.x),ys=projected.map(p=>p.y);
+ const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+ const usedW=w*(w/h>1.3?.89:.91),usedH=h*.84;
+ const scaleX=usedW/Math.max(.15,maxX-minX)*zoom,scaleY=usedH/Math.max(.15,maxY-minY)*zoom;
+ const midX=(minX+maxX)*.5,midY=(minY+maxY)*.5;
+ coords=projected.map(p=>({...p,x:centerX+(p.x-midX)*scaleX,y:centerY+(p.y-midY)*scaleY}));
+ c.dataset.fit=(usedW/w).toFixed(2)+':'+(usedH/h).toFixed(2);
+hover=drag?-1:pick(mx,my);
+const hot=selected>=0?selected:hover;
+let connected=hot>=0?new Set(pts[hot].neighbors):null;
+for(const [a,b] of links){const p=coords[a],q=coords[b],hi=hot===a||hot===b;const opacity=hi?.75:hot>=0?.085:Math.min(.44,.26+(p.z+q.z)*.10);const tone=(hubs3.get(a)??hubs3.get(b)??shade(pts[a])).rgb;ctx.strokeStyle='rgba('+tone+','+(hi?.82:opacity*.86)+')';ctx.lineWidth=hi?1.25:.75;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+for(const q of coords.slice().sort((a,b)=>a.z-b.z)){const p=pts[q.i];const hi=q.i===hot,link=connected?.has(q.i);let r=(p.kind===2?(p.grp===2?6.5:3.85):1.85)*q.s*(.83+Math.min(w,h)/4200);if(hi)r+=2.8;if(link)r+=.8;
+ctx.globalAlpha=hot<0||hi||link?p.alpha:.29;const mainTone=hubs3.get(q.i), tone=mainTone??shade(p);if(mainTone)r=Math.max(r,(7.2+(hi?1.8:0))*q.s);ctx.fillStyle=hi||link||p.kind===2?tone.light:tone.node;ctx.beginPath();ctx.arc(q.x,q.y,r,0,6.28319);ctx.fill();if(mainTone){ctx.strokeStyle=mainTone.node;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(q.x,q.y,r+2.7,0,6.28319);ctx.stroke()}
+if(hi){ctx.strokeStyle=tone.light;ctx.globalAlpha=.6;ctx.lineWidth=.85;ctx.beginPath();ctx.arc(q.x,q.y,r+5,0,6.28319);ctx.stroke();
+ctx.globalAlpha=1;ctx.font='12px system-ui';ctx.textBaseline='middle';const labelX=Math.min(w-ctx.measureText(p.label).width-10,Math.max(7,q.x+r+9));const labelY=Math.min(h-13,Math.max(13,q.y-11));ctx.fillStyle='#1c1c1c';ctx.fillRect(labelX-4,labelY-9,ctx.measureText(p.label).width+8,18);ctx.fillStyle='#e2e8ea';ctx.fillText(p.label,labelX,labelY)}
+}
+demoTime+=elapsed*demoSpeed;const scan=tickSpider(demoTime);if(!moving){for(const q of coords)drawMark(q);spiderBody(scan,ms);}ctx.globalAlpha=1;c.dataset.ready=String(coords.length);
+}
+draw(performance.now()+36);
+</script></html>
