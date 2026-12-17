@@ -1,83 +1,143 @@
-<!doctype html><html lang="da"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stjernevæv · Interaktiv 3D-baggrund</title>
-<style>
-*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#1c1c1c;color:#d4d4d4;font:13px system-ui}canvas{display:block;width:100vw;height:100vh;cursor:grab;touch-action:none}canvas.drag{cursor:grabbing}#help{position:fixed;left:50%;bottom:23px;transform:translateX(-50%);text-align:center;pointer-events:none;color:#c0c3c6;font-size:11px;line-height:1.35;white-space:nowrap;padding:7px 13px;border:1px solid #ffffff0f;border-radius:8px;background:#1a1b1dba}#help strong{font-weight:550;letter-spacing:.13em;color:#d0d0d0}#card{position:fixed;left:25px;bottom:22px;padding:12px 15px;border:1px solid #52575f;border-radius:8px;background:#1c1e22e8;pointer-events:none;max-width:70vw}#card[hidden]{display:none}#card b{display:block;color:#ece9e2;margin-bottom:3px}#card span{color:#b6b9bf}
-</style><canvas id="scene" aria-label="Interaktiv 3D-graf"></canvas><div id="help"><strong>STJERNEVÆV</strong><br>Træk: drej · Rul: zoom · Klik: læs note</div><div id="card" hidden><b id="name"></b><span id="desc"></span></div>
-<script>window.OBSIDIAN_GRAPH={"nodes":[{"title":"Skitser","vault":"VÆRKSTED","rel":"Skitser/Skitser.md"},{"title":"Lysstudie","vault":"VÆRKSTED","rel":"Skitser/Lysstudie.md"},{"title":"Vindkort","vault":"VÆRKSTED","rel":"Skitser/Vindkort.md"},{"title":"Formprøver","vault":"VÆRKSTED","rel":"Skitser/Formprøver.md"},{"title":"Idébank","vault":"VÆRKSTED","rel":"Skitser/Idébank.md"},{"title":"Strukturer","vault":"VÆRKSTED","rel":"Skitser/Strukturer.md"},{"title":"Mønstre","vault":"VÆRKSTED","rel":"Skitser/Mønstre.md"},{"title":"Farver","vault":"VÆRKSTED","rel":"Skitser/Farver.md"},{"title":"Bevægelser","vault":"VÆRKSTED","rel":"Skitser/Bevægelser.md"},{"title":"Maskiner","vault":"VÆRKSTED","rel":"Skitser/Maskiner.md"},{"title":"Robotben","vault":"VÆRKSTED","rel":"Skitser/Robotben.md"},{"title":"Lasertest","vault":"VÆRKSTED","rel":"Skitser/Lasertest.md"},{"title":"Prototyper","vault":"VÆRKSTED","rel":"Prototyper/Prototyper.md"},{"title":"Dockingstation","vault":"VÆRKSTED","rel":"Prototyper/Dockingstation.md"},{"title":"Optisk sensor","vault":"VÆRKSTED","rel":"Prototyper/Optisk sensor.md"},{"title":"Vejviser","vault":"VÆRKSTED","rel":"Prototyper/Vejviser.md"},{"title":"Støjfilter","vault":"VÆRKSTED","rel":"Prototyper/Støjfilter.md"},{"title":"Banekort","vault":"VÆRKSTED","rel":"Prototyper/Banekort.md"},{"title":"Kontrolpanel","vault":"VÆRKSTED","rel":"Prototyper/Kontrolpanel.md"},{"title":"Moduler","vault":"VÆRKSTED","rel":"Prototyper/Moduler.md"},{"title":"Interaktion","vault":"VÆRKSTED","rel":"Prototyper/Interaktion.md"},{"title":"Brugerprøve","vault":"VÆRKSTED","rel":"Prototyper/Brugerprøve.md"},{"title":"Materialer","vault":"VÆRKSTED","rel":"Prototyper/Materialer.md"},{"title":"Skærmtest","vault":"VÆRKSTED","rel":"Prototyper/Skærmtest.md"},{"title":"Noter","vault":"VÆRKSTED","rel":"Noter/Noter.md"},{"title":"Værktøjskasse","vault":"VÆRKSTED","rel":"Noter/Værktøjskasse.md"},{"title":"Referencer","vault":"VÆRKSTED","rel":"Noter/Referencer.md"},{"title":"Kamerabaner","vault":"VÆRKSTED","rel":"Noter/Kamerabaner.md"},{"title":"Designbeslutninger","vault":"VÆRKSTED","rel":"Noter/Designbeslutninger.md"},{"title":"Farvepalette","vault":"VÆRKSTED","rel":"Noter/Farvepalette.md"},{"title":"Dimensioner","vault":"VÆRKSTED","rel":"Noter/Dimensioner.md"},{"title":"Arbejdsgang","vault":"VÆRKSTED","rel":"Noter/Arbejdsgang.md"},{"title":"Lydforsøg","vault":"VÆRKSTED","rel":"Noter/Lydforsøg.md"},{"title":"Afprøvning","vault":"VÆRKSTED","rel":"Noter/Afprøvning.md"},{"title":"Punktnet","vault":"VÆRKSTED","rel":"Noter/Punktnet.md"},{"title":"Bogmærker","vault":"VÆRKSTED","rel":"Noter/Bogmærker.md"},{"title":"Stjernekort","vault":"OBSERVATORIUM","rel":"Stjernekort/Stjernekort.md"},{"title":"Polarstjerne","vault":"OBSERVATORIUM","rel":"Stjernekort/Polarstjerne.md"},{"title":"Stjernehob","vault":"OBSERVATORIUM","rel":"Stjernekort/Stjernehob.md"},{"title":"Månebane","vault":"OBSERVATORIUM","rel":"Stjernekort/Månebane.md"},{"title":"Nordlys","vault":"OBSERVATORIUM","rel":"Stjernekort/Nordlys.md"},{"title":"Orion","vault":"OBSERVATORIUM","rel":"Stjernekort/Orion.md"},{"title":"Komethale","vault":"OBSERVATORIUM","rel":"Stjernekort/Komethale.md"},{"title":"Månefaser","vault":"OBSERVATORIUM","rel":"Stjernekort/Månefaser.md"},{"title":"Satellit","vault":"OBSERVATORIUM","rel":"Stjernekort/Satellit.md"},{"title":"Vinkelmål","vault":"OBSERVATORIUM","rel":"Stjernekort/Vinkelmål.md"},{"title":"Spiralgalakse","vault":"OBSERVATORIUM","rel":"Stjernekort/Spiralgalakse.md"},{"title":"Asteroider","vault":"OBSERVATORIUM","rel":"Stjernekort/Asteroider.md"},{"title":"Logbog","vault":"OBSERVATORIUM","rel":"Logbog/Logbog.md"},{"title":"Mørketid","vault":"OBSERVATORIUM","rel":"Logbog/Mørketid.md"},{"title":"Klar himmel","vault":"OBSERVATORIUM","rel":"Logbog/Klar himmel.md"},{"title":"Vejrnotater","vault":"OBSERVATORIUM","rel":"Logbog/Vejrnotater.md"},{"title":"Skydække","vault":"OBSERVATORIUM","rel":"Logbog/Skydække.md"},{"title":"Kalibrering","vault":"OBSERVATORIUM","rel":"Logbog/Kalibrering.md"},{"title":"Lange optagelser","vault":"OBSERVATORIUM","rel":"Logbog/Lange optagelser.md"},{"title":"Teleskop","vault":"OBSERVATORIUM","rel":"Logbog/Teleskop.md"},{"title":"Natsyn","vault":"OBSERVATORIUM","rel":"Logbog/Natsyn.md"},{"title":"Fokuspunkt","vault":"OBSERVATORIUM","rel":"Logbog/Fokuspunkt.md"},{"title":"Horisont","vault":"OBSERVATORIUM","rel":"Logbog/Horisont.md"},{"title":"Måledata","vault":"OBSERVATORIUM","rel":"Logbog/Måledata.md"},{"title":"Arkiv","vault":"OBSERVATORIUM","rel":"Arkiv/Arkiv.md"},{"title":"Januar","vault":"OBSERVATORIUM","rel":"Arkiv/Januar.md"},{"title":"Februar","vault":"OBSERVATORIUM","rel":"Arkiv/Februar.md"},{"title":"Marts","vault":"OBSERVATORIUM","rel":"Arkiv/Marts.md"},{"title":"April","vault":"OBSERVATORIUM","rel":"Arkiv/April.md"},{"title":"Maj","vault":"OBSERVATORIUM","rel":"Arkiv/Maj.md"},{"title":"Juni","vault":"OBSERVATORIUM","rel":"Arkiv/Juni.md"},{"title":"Juli","vault":"OBSERVATORIUM","rel":"Arkiv/Juli.md"},{"title":"August","vault":"OBSERVATORIUM","rel":"Arkiv/August.md"},{"title":"September","vault":"OBSERVATORIUM","rel":"Arkiv/September.md"},{"title":"Oktober","vault":"OBSERVATORIUM","rel":"Arkiv/Oktober.md"},{"title":"November","vault":"OBSERVATORIUM","rel":"Arkiv/November.md"},{"title":"December","vault":"OBSERVATORIUM","rel":"Arkiv/December.md"}],"links":[[0,1],[0,2],[1,2],[0,3],[0,4],[3,4],[0,5],[4,5],[0,6],[0,7],[6,7],[0,8],[7,8],[4,8],[0,9],[0,10],[9,10],[0,11],[10,11],[12,13],[12,14],[13,14],[12,15],[12,16],[15,16],[12,17],[16,17],[12,18],[12,19],[18,19],[12,20],[19,20],[16,20],[12,21],[12,22],[21,22],[12,23],[22,23],[24,25],[24,26],[25,26],[24,27],[24,28],[27,28],[24,29],[28,29],[24,30],[24,31],[30,31],[24,32],[31,32],[28,32],[24,33],[24,34],[33,34],[24,35],[34,35],[0,12],[0,24],[16,27],[36,37],[36,38],[37,38],[36,39],[36,40],[39,40],[36,41],[40,41],[36,42],[36,43],[42,43],[36,44],[43,44],[40,44],[36,45],[36,46],[45,46],[36,47],[46,47],[48,49],[48,50],[49,50],[48,51],[48,52],[51,52],[48,53],[52,53],[48,54],[48,55],[54,55],[48,56],[55,56],[52,56],[48,57],[48,58],[57,58],[48,59],[58,59],[60,61],[60,62],[61,62],[60,63],[60,64],[63,64],[60,65],[64,65],[60,66],[60,67],[66,67],[60,68],[67,68],[64,68],[60,69],[60,70],[69,70],[60,71],[70,71],[60,72],[68,72],[36,48],[36,60],[52,63],[2,39],[14,51],[26,63]]};</script>
-<script>
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Starweave | Interactive 3D demo</title>
+<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#000000;color:#d4d4d4;font:13px system-ui}canvas{display:block;width:100vw;height:100vh;cursor:grab;touch-action:none}canvas.drag{cursor:grabbing}#help{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);text-align:center;pointer-events:none;color:#c0c3c6;font-size:11px;line-height:1.35;white-space:nowrap;padding:7px 13px;border:1px solid #ffffff0f;border-radius:8px;background:#0b1226e3}#hub-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 11px;max-width:min(860px,81vw);margin-top:3px;white-space:normal}#crawl-status{color:#bad6be}body.dual-display #help{left:25%;bottom:75px;max-width:45vw}body.dual-display #hub-legend{max-width:40vw}#help strong{font-weight:550;letter-spacing:.13em;color:#d0d0d0}#card{position:fixed;left:25px;bottom:22px;padding:12px 15px;border:1px solid #52575f;border-radius:8px;background:#1c1e22e8;pointer-events:none;max-width:70vw}#card[hidden]{display:none}#card b{display:block;color:#ece9e2;margin-bottom:3px}#card span{color:#b6b9bf}
+#scan-decode{position:fixed;z-index:3;pointer-events:none;transform:translateX(-50%);padding:10px 13px;background:#081726f2;color:#dbf8fc;border:1px solid #42d5ed80;border-radius:8px;box-shadow:0 0 16px #10c4e323;min-height:84px;font:12px system-ui}#scan-decode[hidden]{display:none}#scan-decode.decoded{border-color:#58ef9990}#scan-decode .decode-status{color:#70edfb;font:600 10px ui-monospace,monospace;letter-spacing:.11em;margin-bottom:4px}#scan-decode.decoded .decode-status{color:#92fdb0}#scan-decode b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#scan-decode pre{margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;max-height:4.08em;overflow:hidden;color:#bae6e6;font:11px/1.35 ui-monospace,Consolas,monospace}#scan-decode .decode-meter{height:2px;border-radius:4px;background:#224050;margin-top:7px;overflow:hidden}#scan-decode .decode-meter i{display:block;width:100%;height:100%;background:#56e4ff;transform:scaleX(0);transform-origin:left;transition:transform 150ms linear}#scan-decode.decoded .decode-meter i{background:#63f8a7}#scan-decode[data-stage="access"] .decode-status{color:#92fdb0}#scan-decode[data-stage="error"] .decode-status{color:#ffb598}#scan-decode[data-stage="opening"] b::before{content:'\25A4';display:inline-block;margin-right:6px;color:#70edfb;animation:open-note-card 850ms ease-out both}@keyframes open-note-card{from{transform:translateX(-5px) rotateY(75deg);opacity:.2}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){#scan-decode[data-stage="opening"] b::before{animation:none}#scan-decode .decode-meter i{transition:none}}#scan-decode pre{line-height:19px;max-height:76px;min-height:76px}#scan-decode[data-stage="decoding"] pre{white-space:pre}#scan-decode .crawl-line{display:block;height:19px}#scan-decode .decoded-letters{color:#d8fff1}#scan-decode .coded-letters{color:#56979d}#scan-decode .decode-baby{position:absolute;z-index:2;display:block;width:24px;height:20px;transform:translate(-40%,-50%);filter:drop-shadow(0 0 4px #44ff88);font:11px Consolas,monospace}#scan-decode .decode-baby[hidden]{display:none}#scan-decode .decode-baby svg{display:block;width:100%;height:100%}#scan-decode .baby-legs{transform-box:fill-box;transform-origin:center;animation:baby-step .23s ease-in-out infinite alternate}#scan-decode .baby-leg-b{animation-direction:alternate-reverse}@keyframes baby-step{from{transform:translateX(-1.3px) rotate(-8deg)}to{transform:translateX(1.3px) rotate(8deg)}}@media(prefers-reduced-motion:reduce){#scan-decode .baby-legs{animation:none}}#scan-decode .decode-baby[data-motion="thinking"]{filter:drop-shadow(0 0 4px #ffb668)}#scan-decode .decode-baby[data-motion="thinking"] .baby-legs{animation-play-state:paused}#scan-decode .decode-baby[data-motion="thinking"] path[fill="#1154a4"]{stroke:#ffd27b}#scan-decode .decode-baby[data-spark="yes"]::after{content:'';position:absolute;left:20px;top:11px;width:2px;height:2px;border-radius:50%;background:#ffe5a0;box-shadow:4px -3px 1px #ffb04e,6px 1px 1px #9affda,-1px -4px 1px #dffff9,3px 4px 1px #ffcd73;opacity:.86}#scan-decode[data-stage="denied-sim"],#scan-decode[data-stage="error"]{border-color:#ff5759ad;box-shadow:0 0 16px #ff464833}
+#scan-decode[data-stage="denied-sim"] .decode-status,#scan-decode[data-stage="error"] .decode-status{color:#ff737a}
+#scan-decode[data-stage="denied-sim"] .decode-meter i,#scan-decode[data-stage="error"] .decode-meter i{background:#ff585d}
+#scan-decode[data-stage="retry"] .decode-status{color:#ffce7e}
+#scan-decode[data-stage="retry"] .decode-meter i{background:#ffbe66}
+#bar{position:fixed;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;top:10px;left:50%;width:min(720px,98vw);transform:translateX(-50%);pointer-events:none;color:#b6c8d5}
+#bar button{pointer-events:auto;background:#182a3a;color:#e0f4ff;border:1px solid #477186;border-radius:6px;padding:5px 8px;cursor:pointer}
+#bar button[aria-pressed=true]{background:#285873}#help{bottom:24px}body.dual-display #help{left:25%;bottom:24px}#help .controls{white-space:normal}
+@media(max-width:700px){#help{width:94vw;bottom:10px}#hub-legend{display:none}#bar{top:5px}}
+</style><canvas id="scene" aria-label="Interactive 3D note graph"></canvas><div id="bar"></div><div id="help"><strong>STARWEAVE</strong><div class="controls">Drag to rotate · Scroll to zoom · Click a node to read it</div></div><div id="card" hidden><b id="name"></b><span id="desc"></span></div>
+<script>window.OBSIDIAN_GRAPH={"nodes":[{"title":"Observatory","vault":"Starweave Samples","rel":"Observatory/Observatory.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 01","vault":"Starweave Samples","rel":"Observatory/Telescope 01.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 02","vault":"Starweave Samples","rel":"Observatory/Telescope 02.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 03","vault":"Starweave Samples","rel":"Observatory/Telescope 03.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 04","vault":"Starweave Samples","rel":"Observatory/Telescope 04.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 05","vault":"Starweave Samples","rel":"Observatory/Telescope 05.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 06","vault":"Starweave Samples","rel":"Observatory/Telescope 06.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 07","vault":"Starweave Samples","rel":"Observatory/Telescope 07.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 08","vault":"Starweave Samples","rel":"Observatory/Telescope 08.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 09","vault":"Starweave Samples","rel":"Observatory/Telescope 09.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 10","vault":"Starweave Samples","rel":"Observatory/Telescope 10.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 11","vault":"Starweave Samples","rel":"Observatory/Telescope 11.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 12","vault":"Starweave Samples","rel":"Observatory/Telescope 12.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 13","vault":"Starweave Samples","rel":"Observatory/Telescope 13.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 14","vault":"Starweave Samples","rel":"Observatory/Telescope 14.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 15","vault":"Starweave Samples","rel":"Observatory/Telescope 15.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 16","vault":"Starweave Samples","rel":"Observatory/Telescope 16.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 17","vault":"Starweave Samples","rel":"Observatory/Telescope 17.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 18","vault":"Starweave Samples","rel":"Observatory/Telescope 18.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 19","vault":"Starweave Samples","rel":"Observatory/Telescope 19.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 20","vault":"Starweave Samples","rel":"Observatory/Telescope 20.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 21","vault":"Starweave Samples","rel":"Observatory/Telescope 21.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 22","vault":"Starweave Samples","rel":"Observatory/Telescope 22.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Telescope 23","vault":"Starweave Samples","rel":"Observatory/Telescope 23.md","area":"Observatory","sample":"The fictional Observatory catalog tracks a telescope used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Field Lab","vault":"Starweave Samples","rel":"Field Lab/Field Lab.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 01","vault":"Starweave Samples","rel":"Field Lab/Sensor 01.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 02","vault":"Starweave Samples","rel":"Field Lab/Sensor 02.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 03","vault":"Starweave Samples","rel":"Field Lab/Sensor 03.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 04","vault":"Starweave Samples","rel":"Field Lab/Sensor 04.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 05","vault":"Starweave Samples","rel":"Field Lab/Sensor 05.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 06","vault":"Starweave Samples","rel":"Field Lab/Sensor 06.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 07","vault":"Starweave Samples","rel":"Field Lab/Sensor 07.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 08","vault":"Starweave Samples","rel":"Field Lab/Sensor 08.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 09","vault":"Starweave Samples","rel":"Field Lab/Sensor 09.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 10","vault":"Starweave Samples","rel":"Field Lab/Sensor 10.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 11","vault":"Starweave Samples","rel":"Field Lab/Sensor 11.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 12","vault":"Starweave Samples","rel":"Field Lab/Sensor 12.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sensor 13","vault":"Starweave Samples","rel":"Field Lab/Sensor 13.md","area":"Field Lab","sample":"The fictional Field Lab catalog tracks a sensor used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Sky Atlas","vault":"Starweave Samples","rel":"Sky Atlas/Sky Atlas.md","area":"Sky Atlas","sample":"The fictional Sky Atlas catalog tracks a star chart used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Star chart 01","vault":"Starweave Samples","rel":"Sky Atlas/Star chart 01.md","area":"Sky Atlas","sample":"The fictional Sky Atlas catalog tracks a star chart used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Star chart 02","vault":"Starweave Samples","rel":"Sky Atlas/Star chart 02.md","area":"Sky Atlas","sample":"The fictional Sky Atlas catalog tracks a star chart used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Star chart 03","vault":"Starweave Samples","rel":"Sky Atlas/Star chart 03.md","area":"Sky Atlas","sample":"The fictional Sky Atlas catalog tracks a star chart used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Star chart 04","vault":"Starweave Samples","rel":"Sky Atlas/Star chart 04.md","area":"Sky Atlas","sample":"The fictional Sky Atlas catalog tracks a star chart used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Star chart 05","vault":"Starweave Samples","rel":"Sky Atlas/Star chart 05.md","area":"Sky Atlas","sample":"The fictional Sky Atlas catalog tracks a star chart used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Star chart 06","vault":"Starweave Samples","rel":"Sky Atlas/Star chart 06.md","area":"Sky Atlas","sample":"The fictional Sky Atlas catalog tracks a star chart used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Star chart 07","vault":"Starweave Samples","rel":"Sky Atlas/Star chart 07.md","area":"Sky Atlas","sample":"The fictional Sky Atlas catalog tracks a star chart used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Star chart 08","vault":"Starweave Samples","rel":"Sky Atlas/Star chart 08.md","area":"Sky Atlas","sample":"The fictional Sky Atlas catalog tracks a star chart used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Signal Room","vault":"Starweave Samples","rel":"Signal Room/Signal Room.md","area":"Signal Room","sample":"The fictional Signal Room catalog tracks a receiver used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Receiver 01","vault":"Starweave Samples","rel":"Signal Room/Receiver 01.md","area":"Signal Room","sample":"The fictional Signal Room catalog tracks a receiver used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Receiver 02","vault":"Starweave Samples","rel":"Signal Room/Receiver 02.md","area":"Signal Room","sample":"The fictional Signal Room catalog tracks a receiver used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Receiver 03","vault":"Starweave Samples","rel":"Signal Room/Receiver 03.md","area":"Signal Room","sample":"The fictional Signal Room catalog tracks a receiver used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Receiver 04","vault":"Starweave Samples","rel":"Signal Room/Receiver 04.md","area":"Signal Room","sample":"The fictional Signal Room catalog tracks a receiver used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Receiver 05","vault":"Starweave Samples","rel":"Signal Room/Receiver 05.md","area":"Signal Room","sample":"The fictional Signal Room catalog tracks a receiver used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Receiver 06","vault":"Starweave Samples","rel":"Signal Room/Receiver 06.md","area":"Signal Room","sample":"The fictional Signal Room catalog tracks a receiver used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Weather Desk","vault":"Starweave Samples","rel":"Weather Desk/Weather Desk.md","area":"Weather Desk","sample":"The fictional Weather Desk catalog tracks a anemometer used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Anemometer 01","vault":"Starweave Samples","rel":"Weather Desk/Anemometer 01.md","area":"Weather Desk","sample":"The fictional Weather Desk catalog tracks a anemometer used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Anemometer 02","vault":"Starweave Samples","rel":"Weather Desk/Anemometer 02.md","area":"Weather Desk","sample":"The fictional Weather Desk catalog tracks a anemometer used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Anemometer 03","vault":"Starweave Samples","rel":"Weather Desk/Anemometer 03.md","area":"Weather Desk","sample":"The fictional Weather Desk catalog tracks a anemometer used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Anemometer 04","vault":"Starweave Samples","rel":"Weather Desk/Anemometer 04.md","area":"Weather Desk","sample":"The fictional Weather Desk catalog tracks a anemometer used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Anemometer 05","vault":"Starweave Samples","rel":"Weather Desk/Anemometer 05.md","area":"Weather Desk","sample":"The fictional Weather Desk catalog tracks a anemometer used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Optics Studio","vault":"Starweave Samples","rel":"Optics Studio/Optics Studio.md","area":"Optics Studio","sample":"The fictional Optics Studio catalog tracks a lens used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Lens 01","vault":"Starweave Samples","rel":"Optics Studio/Lens 01.md","area":"Optics Studio","sample":"The fictional Optics Studio catalog tracks a lens used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Lens 02","vault":"Starweave Samples","rel":"Optics Studio/Lens 02.md","area":"Optics Studio","sample":"The fictional Optics Studio catalog tracks a lens used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Lens 03","vault":"Starweave Samples","rel":"Optics Studio/Lens 03.md","area":"Optics Studio","sample":"The fictional Optics Studio catalog tracks a lens used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Lens 04","vault":"Starweave Samples","rel":"Optics Studio/Lens 04.md","area":"Optics Studio","sample":"The fictional Optics Studio catalog tracks a lens used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Launch Archive","vault":"Starweave Samples","rel":"Launch Archive/Launch Archive.md","area":"Launch Archive","sample":"The fictional Launch Archive catalog tracks a flight record used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Flight record 01","vault":"Starweave Samples","rel":"Launch Archive/Flight record 01.md","area":"Launch Archive","sample":"The fictional Launch Archive catalog tracks a flight record used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Flight record 02","vault":"Starweave Samples","rel":"Launch Archive/Flight record 02.md","area":"Launch Archive","sample":"The fictional Launch Archive catalog tracks a flight record used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Flight record 03","vault":"Starweave Samples","rel":"Launch Archive/Flight record 03.md","area":"Launch Archive","sample":"The fictional Launch Archive catalog tracks a flight record used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Workshop","vault":"Starweave Samples","rel":"Workshop/Workshop.md","area":"Workshop","sample":"The fictional Workshop catalog tracks a prototype used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Prototype 01","vault":"Starweave Samples","rel":"Workshop/Prototype 01.md","area":"Workshop","sample":"The fictional Workshop catalog tracks a prototype used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Prototype 02","vault":"Starweave Samples","rel":"Workshop/Prototype 02.md","area":"Workshop","sample":"The fictional Workshop catalog tracks a prototype used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."},{"title":"Prototype 03","vault":"Starweave Samples","rel":"Workshop/Prototype 03.md","area":"Workshop","sample":"The fictional Workshop catalog tracks a prototype used on a quiet night survey. The team checked the alignment, wrote down a baseline and marked the reading for review. The next observer will repeat the same test under a different sky. This sample note belongs to Starweave and contains no imported files."}],"links":[[0,1],[0,2],[0,3],[2,3],[0,4],[3,4],[0,5],[4,5],[0,6],[5,6],[0,7],[6,7],[0,8],[7,8],[0,9],[8,9],[0,10],[9,10],[0,11],[10,11],[0,12],[11,12],[0,13],[12,13],[0,14],[13,14],[0,15],[14,15],[0,16],[15,16],[0,17],[16,17],[0,18],[17,18],[0,19],[18,19],[0,20],[19,20],[0,21],[20,21],[0,22],[21,22],[0,23],[22,23],[24,25],[24,26],[24,27],[26,27],[24,28],[27,28],[24,29],[28,29],[24,30],[29,30],[24,31],[30,31],[24,32],[31,32],[24,33],[32,33],[24,34],[33,34],[24,35],[34,35],[24,36],[35,36],[24,37],[36,37],[38,39],[38,40],[38,41],[40,41],[38,42],[41,42],[38,43],[42,43],[38,44],[43,44],[38,45],[44,45],[38,46],[45,46],[47,48],[47,49],[47,50],[49,50],[47,51],[50,51],[47,52],[51,52],[47,53],[52,53],[54,55],[54,56],[54,57],[56,57],[54,58],[57,58],[54,59],[58,59],[60,61],[60,62],[60,63],[62,63],[60,64],[63,64],[65,66],[65,67],[65,68],[67,68],[69,70],[69,71],[69,72],[71,72],[0,24],[24,38],[38,47],[47,54],[54,60],[60,65],[65,69],[69,0]]};</script><script>
 'use strict';
 const c=document.querySelector('#scene'),ctx=c.getContext('2d',{alpha:false});
 const card=document.querySelector('#card'), nm=document.querySelector('#name'), ds=document.querySelector('#desc');
 let seed=24192;
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/4294967296}
 function v(){const z=rand()*2-1,t=rand()*6.2831853,r=Math.sqrt(1-z*z);return [r*Math.cos(t),r*Math.sin(t),z]}
-const pts=[],links=[],present=new Set(); const palette={VÆRKSTED:{rgb:'78,213,216',node:'#5ed8dc',light:'#b2f6f7'},OBSERVATORIUM:{rgb:'243,174,88',node:'#f4b65f',light:'#ffe0a2'},fallback:{rgb:'178,178,178',node:'#d7d7d7',light:'#f1f1f1'}}; const shade=p=>Object.hasOwn(palette,p.vault)?palette[p.vault]:{rgb:'136,210,226',node:'#86d1e4',light:'#cdf3fd'};
+const pts=[],links=[],present=new Set(); const palette={fallback:{rgb:'178,178,178',node:'#d7d7d7',light:'#f1f1f1'}};
 function node(x,y,z,kind,grp,label){let i=pts.length;pts.push({i,x,y,z,kind,grp,label,neighbors:[],phase:rand()*6.28,alpha:rand()*.28+.64});return i}
 function line(a,b){if(a===b)return;const k=[Math.min(a,b),Math.max(a,b)].join(':');if(present.has(k))return;present.add(k);links.push([a,b]);pts[a].neighbors.push(b);pts[b].neighbors.push(a)}
-const exampleGraph=window.OBSIDIAN_GRAPH;
-let real=exampleGraph,hubs3=new Map(),badEdges=0,stations=[],crawlDuration=0;
-let start,stepNow=-1,cycle=-1,reports=0,markerUpdates=-1;
-const walkMs=6700, scanMs=2350, hold=7800;
-const panel=document.querySelector('#help');
-panel.insertAdjacentHTML('beforeend','<div id="hub-legend" style="opacity:.9"><span style="color:#45e6e2">◆</span> &nbsp;<span style="color:#ffb347">◆</span> &nbsp;<span style="color:#c77bff">◆</span> &nbsp;Tre hovednoder</div><div id="crawl-status" style="color:#bad6be"></div>');
-const statusEl=document.querySelector('#crawl-status');
-const marks=new Set(), issueNodes=new Set();
-
-function buildGraph(input){
- real=input; pts.length=0;links.length=0;present.clear();seed=24192;
- marks.clear();issueNodes.clear();stations=[];crawlDuration=0;badEdges=0;
- start=undefined;stepNow=-1;cycle=-1;reports=0;markerUpdates=-1;
-const anchors=new Map();
-const groupNames=[...new Set(real.nodes.map(n=>n.vault+'/'+(n.rel.includes('/')?n.rel.split('/')[0]:'Notes')))];
-const vaultSizes=Object.create(null); groupNames.forEach(g=>{const name=g.split('/')[0];vaultSizes[name]=(vaultSizes[name]||0)+1});
-const cursor=Object.create(null);
-for(const group of groupNames){const g=group.split('/')[0],i=cursor[g]??0;cursor[g]=i+1;const a=i*6.28318/Math.max(3,vaultSizes[g])-.63;anchors.set(group,[(g==='VÆRKSTED'?-.36:.36)+Math.cos(a)*.23,Math.sin(a)*.38,Math.sin(a*1.6)*.18]);}
-real.nodes.forEach(n=>{const [cx,cy,cz]=anchors.get(n.vault+'/'+(n.rel.includes('/')?n.rel.split('/')[0]:'Notes'));const [x,y,z]=v();const k=.12+rand()*.16;const i=node(cx+x*k,cy+y*k,cz+z*k,0,0,n.title);Object.assign(pts[i],{vault:n.vault,rel:n.rel,file:n.file,anchor:[cx,cy,cz]});});
-for(const e of real.links){if(Array.isArray(e)&&Number.isInteger(e[0])&&Number.isInteger(e[1])&&pts[e[0]]&&pts[e[1]])line(e[0],e[1]);}
-for(const p of pts){p.kind=p.neighbors.length>=6?2:0;p.grp=p.neighbors.length>=12?2:0;}
-for(let step=0;step<(pts.length>220?40:95);step++){
- const speed=.7-step*.004;
- for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j+=(pts.length>350?3:1)){
- const a=pts[i],b=pts[j],x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,d=x*x+y*y+z*z+.0015,k=Math.min(.09,.00025/d)*speed;
- a.x-=x*k;a.y-=y*k;a.z-=z*k;b.x+=x*k;b.y+=y*k;b.z+=z*k;
- }
- for(const [i,j] of links){const a=pts[i],b=pts[j],x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;const d=Math.sqrt(x*x+y*y+z*z)+.001,k=(1-.17/d)*.018*speed;
- a.x+=x*k;a.y+=y*k;a.z+=z*k;b.x-=x*k;b.y-=y*k;b.z-=z*k;}
- for(const p of pts){p.x+=(p.anchor[0]-p.x)*.028*speed;p.y+=(p.anchor[1]-p.y)*.028*speed;p.z+=(p.anchor[2]-p.z)*.028*speed;}
-}
-const priority=[...pts].sort((a,b)=>b.neighbors.length-a.neighbors.length||a.i-b.i);
-const main=[], usedVault=new Set();
-for(const p of priority){if(p.vault&&!usedVault.has(p.vault)&&main.length<3){main.push(p);usedVault.add(p.vault)}}
-for(const p of priority){if(main.length===3)break;if(!main.includes(p))main.push(p)}
-const mainTones=[
- {node:'#45e6e2',light:'#bafef9',rgb:'69,230,226',label:'Turkis'},
- {node:'#ffb347',light:'#ffe2a6',rgb:'255,179,71',label:'Gylden'},
- {node:'#c77bff',light:'#edd4ff',rgb:'199,123,255',label:'Violet'}
+const palettes=[
+ {node:'#63ebe2',light:'#ccfffb',rgb:'99,235,226'},
+ {node:'#ffbd65',light:'#fff0cc',rgb:'255,189,101'},
+ {node:'#c395ff',light:'#eadbff',rgb:'195,149,255'},
+ {node:'#ff789d',light:'#ffdfec',rgb:'255,120,157'},
+ {node:'#74afff',light:'#deedff',rgb:'116,175,255'},
+ {node:'#efdb63',light:'#fff7c8',rgb:'239,219,99'}
 ];
-hubs3=new Map(main.map((p,i)=>[p.i,mainTones[i]]));
-const priorityRoute=[...pts].sort((a,b)=>b.neighbors.length-a.neighbors.length||a.i-b.i);
-const route=[], regions=main.map(p=>({root:p.i,branches:[],cursor:0}));
-function graphDistances(root){
- const d=new Map([[root,0]]),q=[root];
- for(let k=0;k<q.length;k++)for(const n of pts[q[k]].neighbors){if(!d.has(n)){d.set(n,d.get(q[k])+1);q.push(n)}}
- return d;
-}
-const distances=main.map(p=>graphDistances(p.i));
-for(const p of priorityRoute){
- if(main.includes(p))continue;
- let best=0,score=Infinity;
- for(let j=0;j<main.length;j++){const v=distances[j].has(p.i)?distances[j].get(p.i):100+(p.x-main[j].x)**2+(p.y-main[j].y)**2+(p.z-main[j].z)**2;
- if(v<score){score=v;best=j}}
- regions[best].branches.push(p.i);
-}
-for(const reg of regions){
- reg.branches.sort((a,b)=>(distances[regions.indexOf(reg)].get(a)??100)-(distances[regions.indexOf(reg)].get(b)??100)||a-b);
-}
-do{
- for(const reg of regions){
-  route.push(reg.root);
-  for(let i=0;i<5&&reg.cursor<reg.branches.length;i++)route.push(reg.branches[reg.cursor++]);
+const hues=[163,30,272,342,216,54,125,190,309,12,240,76];
+const toneFor=i=>palettes[i]??{node:'hsl('+((hues[i]??i*137.508)%360)+' 78% 69%)',light:'hsl('+((hues[i]??i*137.508)%360)+' 92% 87%)',rgb:(()=>{const h=((hues[i]??i*137.508)%360)/60,s=.78,l=.69,a=s*Math.min(l,1-l),f=n=>Math.round(255*(l-a*Math.max(-1,Math.min((n+h)%12-3,9-(n+h)%12,1))));return [f(0),f(8),f(4)].join(',')})()};
+const spectral=['#5cffe7','#ffbd65','#b08aff','#ff689a','#7ebdff','#ffe66d','#7fff83','#58d6ff','#f358fa','#ff785a','#878bff','#c6f745','#3ef1bb','#ff4f92','#34bb87','#dfa0ff','#ffbf64','#79a9dc'];
+ function spectralTone(reg,k){
+  const hex=spectral[k]??null;
+  if(!hex)return toneFor(k);
+  const rgb=hex.slice(1).match(/../g).map(c=>parseInt(c,16));
+  return {node:hex,rgb:rgb.join(','),light:'rgb('+rgb.map(c=>Math.round(c+(255-c)*.52)).join(',')+')'};
  }
-}while(regions.some(r=>r.cursor<r.branches.length));
+const exampleGraph=window.OBSIDIAN_GRAPH;
+let real=exampleGraph,splitEnabled=false,demoTime=0,demoSpeed=1,selected=-1;
+let regions=[],pointGroups=[],sideSplit=false,hubs3=new Map(),route=[],hubBridges=[],bridgeKeys=new Set(),backboneSplit=[],backboneSingle=[],zoneLinks=[],zoneAdj=[];
+let start,stepNow=-1,cycle=-1,reports=0,badEdges=0,markerUpdates=-1,crawlDuration=0,stations=[];
+const marks=new Set(),issueNodes=new Set();
+const walkMs=6700,scanMs=19000,hold=7800;
+const panel=document.querySelector('#help'),bar=document.querySelector('#bar');
+const legend=document.createElement('div'),statusEl=document.createElement('div');
+legend.id='hub-legend';statusEl.id='crawl-status';panel.append(legend,statusEl);
+const edgeKey=(a,b)=>Math.min(a,b)+':'+Math.max(a,b);
+const shadeArea=p=>regions[p.zone]?.tone??palette.fallback;
+function buildGraph(input){
+ real=input;seed=24192;pts.length=0;links.length=0;present.clear();marks.clear();issueNodes.clear();
+ regions=[];hubs3=new Map();route=[];zoneLinks=[];hubBridges=[];bridgeKeys=new Set();stations=[];
+ start=undefined;stepNow=-1;cycle=-1;reports=0;badEdges=0;markerUpdates=-1;crawlDuration=0;
+ real.nodes.forEach(n=>{const i=node(0,0,0,0,0,n.title);Object.assign(pts[i],{vault:n.vault,rel:n.rel,area:n.area});});
+ for(const e of real.links??[]){if(Array.isArray(e)&&Number.isInteger(e[0])&&Number.isInteger(e[1])&&pts[e[0]]&&pts[e[1]])line(e[0],e[1]);}
+const bucket=new Map();
+for(const p of pts){const folder=p.rel?.includes('/')?p.rel.split('/')[0]:'Notes';const key=p.area??((p.vault??'Notes')+'/'+folder);if(!bucket.has(key))bucket.set(key,[]);bucket.get(key).push(p.i);}
+
+for(const [key,ids] of bucket){
+ const base=key.endsWith('/')?key.slice(0,-1):key.split('/').pop();
+ regions.push({ids,base,key,label:base});
+}
+const groupRegions=[[],[]],groupTotals=[0,0];
+ for(const r of regions.slice().sort((a,b)=>b.ids.length-a.ids.length)){
+  const side=groupTotals[0]<=groupTotals[1]?0:1;groupRegions[side].push(r);groupTotals[side]+=r.ids.length;
+ }
+ sideSplit=splitEnabled&&innerWidth>=760&&groupRegions.every(g=>g.length>0);
+ const regionPane=r=>sideSplit&&groupRegions[1].includes(r)?1:0;
+regions.forEach((reg,k)=>{
+ const set=new Set(reg.ids), degree=id=>pts[id].neighbors.filter(v=>set.has(v)).length;
+ const sorted=reg.ids.slice().sort((a,b)=>degree(b)-degree(a)||a-b);
+ reg.root=sorted[0];reg.tone=spectralTone(reg,k);hubs3.set(reg.root,reg.tone);
+ const display=regionPane(reg),group=sideSplit?groupRegions[display]:regions,idx=group.indexOf(reg);
+ const ncol=Math.max(1,Math.ceil(Math.sqrt(group.length*1.12))),nrow=Math.max(1,Math.ceil(group.length/ncol));
+ let col=idx%ncol,row=Math.floor(idx/ncol), rowN=Math.min(ncol,group.length-row*ncol);
+ const cx=(col-(rowN-1)/2)*1.6/ncol,cy=(row-(nrow-1)/2)*1.02/nrow;
+ const layerOrder=[0,-2,2,-1,1];
+ const cz=layerOrder[(col+2*row)%layerOrder.length]*.179+Math.sin(k*2.39996323)*.044;
+ reg.display=display;
+ for(const id of reg.ids)pts[id].display=display;
+ const head=pts[reg.root];Object.assign(head,{x:cx,y:cy,z:cz,zone:k,kind:2,zoneLabel:reg.label});
+ const members=sorted.slice(1);members.forEach((id,j)=>{
+  const t=(j+.75)/Math.max(1,members.length),a=j*2.39996323+k*.33;
+  const uz=2*((j*.618033988749895+.23+k*.173)%1)-1;
+  const r=Math.sqrt(t)*Math.sqrt(1-.48*uz*uz);
+  const thickness=.124+.066*Math.min(1,Math.sqrt(members.length/34));
+  const depth=cz+uz*thickness+Math.sin(a+k*.2)*.027;
+  Object.assign(pts[id],{x:cx+Math.cos(a)*r*.65/ncol,y:cy+Math.sin(a)*r*.43/nrow,z:depth,zone:k,kind:0});
+ });
+ const localVisited=new Set([reg.root]), todo=[reg.root];for(let j=0;j<todo.length;j++)for(const id of pts[todo[j]].neighbors)if(set.has(id)&&!localVisited.has(id)){localVisited.add(id);todo.push(id);}
+ for(const comp of members){if(localVisited.has(comp))continue;zoneLinks.push([reg.root,comp]);localVisited.add(comp);const todo2=[comp];for(let j=0;j<todo2.length;j++)for(const id of pts[todo2[j]].neighbors)if(set.has(id)&&!localVisited.has(id)){localVisited.add(id);todo2.push(id);}}
+ reg.rest=members.slice();reg.cursor=0;
+});
+pointGroups=sideSplit?[pts.filter(p=>p.display===0),pts.filter(p=>p.display===1)]:[pts,[]];
+zoneAdj=pts.map(p=>p.neighbors.filter(n=>pts[n].zone===p.zone));
+for(const [a,b] of zoneLinks){zoneAdj[a].push(b);zoneAdj[b].push(a);}
+function walkInside(goal){
+ const from=route.at(-1);if(from===goal)return;
+ const seen=new Map([[from,-1]]),queue=[from];
+ for(let i=0;i<queue.length&&!seen.has(goal);i++)for(const n of zoneAdj[queue[i]])if(!seen.has(n)){seen.set(n,queue[i]);queue.push(n);}
+ if(!seen.has(goal))throw Error('Missing local path');
+ const path=[];for(let p=goal;p!==from;p=seen.get(p))path.push(p);
+ route.push(...path.reverse());
+}
+function crossTo(root){
+ const prev=route.at(-1);
+ if(prev===undefined){route.push(root);return;}
+ if(prev===root)return;
+ if(!hubs3.has(prev)||!hubs3.has(root)||pts[prev].zone===pts[root].zone)throw Error('Invalid area change');
+ const key=edgeKey(prev,root);
+ if(!bridgeKeys.has(key)){bridgeKeys.add(key);hubBridges.push([prev,root]);}
+ route.push(root);
+}
+const visitedPlan=new Set();
+if(regions.length){
+ do{
+  for(const reg of regions){
+   if(reg.cursor>=reg.rest.length&&visitedPlan.has(reg.root))continue;
+   crossTo(reg.root);visitedPlan.add(reg.root);
+   let count=0;
+   while(reg.cursor<reg.rest.length&&count<5){
+    const from=pts[route.at(-1)], start=reg.cursor;let k=-1,dist=Infinity;
+    for(let v=start;v<reg.rest.length;v++){
+     const id=reg.rest[v];if(visitedPlan.has(id))continue;
+     const p=pts[id],d=(p.x-from.x)**2+(p.y-from.y)**2+(p.z-from.z)**2;
+     if(d<dist){dist=d;k=v;}
+    }
+    if(k<0){reg.cursor=reg.rest.length;break;}
+    [reg.rest[start],reg.rest[k]]=[reg.rest[k],reg.rest[start]];
+    const before=route.length;walkInside(reg.rest[reg.cursor++]);
+    for(let j=before;j<route.length;j++)visitedPlan.add(route[j]);count++;
+   }
+   walkInside(reg.root);
+  }
+ }while(regions.some(r=>r.cursor<r.rest.length));
+ crossTo(route[0]);
+}
 if(real?.links){for(const e of real.links){
  if(!Array.isArray(e)||e.length!==2||!Number.isInteger(e[0])||!Number.isInteger(e[1])||!pts[e[0]]||!pts[e[1]]||e[0]===e[1]){
   badEdges++;if(pts[e?.[0]])issueNodes.add(e[0]);if(pts[e?.[1]])issueNodes.add(e[1]);
@@ -86,15 +146,39 @@ if(real?.links){for(const e of real.links){
 for(const p of pts){if(!p.label||p.neighbors.some(n=>!pts[n]?.neighbors.includes(p.i)))issueNodes.add(p.i)}
 const planned=new Set();
 for(let i=0;i<route.length;i++){
- const id=route[i], fresh=!planned.has(id), pause=hubs3.has(id)?(fresh?3600:2450):(fresh?scanMs:220);
+ const id=route[i], fresh=!planned.has(id), reads=fresh||hubs3.has(id);
+ const retry=reads&&i%5===0, pause=reads?scanMs+(retry?2000:0):220;
  planned.add(id);
- const next=route[Math.min(i+1,route.length-1)],p1=pts[id],p2=pts[next];const length=Math.hypot((p2.x-p1.x)*920,(p2.y-p1.y)*630,(p2.z-p1.z)*450);const walk=Math.min(26000,Math.max(walkMs,length*21));stations.push({id,next,begin:crawlDuration,pause,fresh,walk});
+ const next=route[Math.min(i+1,route.length-1)],p1=pts[id],p2=pts[next];const length=Math.hypot((p2.x-p1.x)*920,(p2.y-p1.y)*630,(p2.z-p1.z)*450);const walk=Math.min(26000,Math.max(walkMs,length*21));stations.push({id,next,begin:crawlDuration,pause,fresh,walk,retry});
  crawlDuration+=pause+(i===route.length-1?0:walk);
 }
 
- document.querySelector('#help strong').textContent=(input===exampleGraph?'STJERNEVÆV DEMO':'LOKAL OBSIDIAN')+' · '+pts.length+' NOTER';
+ backbones: {backboneSplit=bridgeBackbone(true);backboneSingle=bridgeBackbone(false);}
+ legend.replaceChildren();
+ for(const reg of regions.slice(0,20)){const label=document.createElement('span');label.style.color=reg.tone.node;label.textContent='◆ '+reg.label;legend.append(label);}
+ panel.querySelector('strong').textContent=(input===exampleGraph?'STARWEAVE':'LOCAL OBSIDIAN')+' · '+pts.length+' NOTES · '+regions.length+' AREAS';
+ c.dataset.regions=String(regions.length);
 }
-buildGraph(exampleGraph);
+// Visual backbone only: all original routes and note links remain intact.
+function bridgeBackbone(split){
+ const parent=pts.map((_,i)=>i);
+ const root=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}return i;};
+ const ranked=hubBridges.map(([a,b])=>{
+  const p=pts[a],q=pts[b],cross=split&&p.display!==q.display;
+  // Match opposite seam sides before comparing the vertical separation.
+  const length=cross
+   ? (p.display===0 ? (1-p.x)+(1+q.x) : (1+p.x)+(1-q.x)) + Math.abs(p.y-q.y)*1.5
+   : Math.hypot((p.x-q.x)*1.3,p.y-q.y,(p.z-q.z)*.43);
+  return {a,b,cross,length};
+ }).sort((a,b)=>Number(a.cross)-Number(b.cross)||a.length-b.length||a.a-b.a||a.b-b.b);
+ const kept=[];
+ for(const edge of ranked){
+  if(edge.cross&&kept.some(e=>e.cross))continue;
+  const a=root(edge.a),b=root(edge.b);if(a===b)continue;
+  parent[a]=b;kept.push(edge);
+ }
+ return kept;
+}
 function tickSpider(ms){
  if(!stations.length)return null;
  if(start===undefined)start=ms;
@@ -102,20 +186,21 @@ function tickSpider(ms){
  if(cycle!==turn){cycle=turn;stepNow=-1;reports=0;marks.clear();markerUpdates=-1}
  while(stepNow+1<stations.length&&stations[stepNow+1].begin<=t)stepNow++;
  const s=stations[Math.max(0,stepNow)], local=t-s.begin;
- if(markerUpdates!==stepNow||local>=s.pause){
-  const limit=local>=s.pause?stepNow:stepNow-1;
+ const reads=s.fresh||hubs3.has(s.id), doneAt=s.pause-(reads?650:0), done=local>=doneAt;
+ if(markerUpdates!==stepNow||done){
+  const limit=done?stepNow:stepNow-1;
   for(let i=markerUpdates+1;i<=limit;i++){
    const k=stations[i];if(k.fresh){marks.add(k.id);if(issueNodes.has(k.id))reports++}
   }
   markerUpdates=Math.max(markerUpdates,limit);
   const problems=reports+badEdges;
-  statusEl.textContent=(marks.size===pts.length?'Tjek færdigt':(local<s.pause&&s.fresh?'Scanner node':'Robotten tjekker'))+' · '+marks.size+'/'+pts.length+' · '+(problems?problems+' fejlmarkeringer':'ingen fejl i grafen');
+  statusEl.textContent=(marks.size===pts.length?'Scan complete':(!done&&reads?'Scanning node':'Following links'))+' · '+marks.size+'/'+pts.length+' · '+(problems?problems+' issues':'graph looks good');
   statusEl.style.color=problems?'#ffbd99':'#bad6be';
   c.dataset.scanChecked=String(marks.size);c.dataset.scanErrors=String(problems);
  }
- const scanning=(s.fresh||hubs3.has(s.id))&&local<s.pause;
- c.dataset.laser=scanning?'on':'off';
- return {a:s.id,b:s.next,f:Math.min(1,Math.max(0,(local-s.pause)/s.walk)),scan:scanning,fresh:s.fresh||hubs3.has(s.id),scanProgress:Math.max(0,Math.min(1,local/s.pause)),bridge:s.id!==s.next&&!pts[s.id].neighbors.includes(s.next)};
+ const scanning=reads&&!done;
+ c.dataset.scanActive=scanning?'on':'off';
+ return {a:s.id,b:s.next,f:Math.min(1,Math.max(0,(local-s.pause)/s.walk)),scan:scanning,fresh:s.fresh||hubs3.has(s.id),scanProgress:Math.max(0,Math.min(1,local/doneAt)),retry:s.retry,bridge:s.id!==s.next&&pts[s.id].zone!==pts[s.next].zone};
 }
 const walker={last:0,x:0,y:0,dx:1,dy:0,heading:0,step:0};
 const crawlerFeet=new Map();
@@ -123,47 +208,81 @@ function spiderBody(scan,ms){
  if(!scan)return;
  const a=coords[scan.a],b=coords[scan.b];if(!a||!b)return;
  const u=scan.f, eased=u*u*(3-2*u), ease=.72*u+.28*eased;
- const heading=Math.hypot(b.x-a.x,b.y-a.y)>5?Math.atan2(b.y-a.y,b.x-a.x):walker.heading;
- const retreat=scan.scan?39*Math.min(1,scan.scanProgress*8):scan.fresh?39*Math.max(0,1-scan.f*8):0;
- const x=a.x+(b.x-a.x)*ease-Math.cos(heading)*retreat,y=a.y+(b.y-a.y)*ease-Math.sin(heading)*retreat;
+ const s=.5*Math.max(.82,Math.min(1.3,innerHeight/930))*1.22*.84;
+ const st=stations[stepNow], look=st?.id===scan.a&&st?.next===scan.b;
+ const prev=look&&stepNow>0?coords[stations[stepNow-1].id]:null;
+ const next=look?stations[stepNow+1]:null;
+ const len=Math.hypot(b.x-a.x,b.y-a.y), stop=d=>Math.min(34,d*.72);
+ const end=next?.id===scan.b&&(next.fresh||hubs3.has(scan.b))&&len>0?1-stop(len)/len:1;
+ let heading=len>5?Math.atan2(b.y-a.y,b.x-a.x):walker.heading;
+ let x=a.x+(b.x-a.x)*ease*end,y=a.y+(b.y-a.y)*ease*end;
+ if(scan.scan){
+  const from=prev&&Math.hypot(a.x-prev.x,a.y-prev.y)>1?prev:b;
+  const dx=a.x-from.x,dy=a.y-from.y,d=Math.hypot(dx,dy);
+  const p=Math.max(0,Math.min(1,((scan.scanProgress||0)-.77)/.23));
+  const gap=stop(d)*(1-p*p*(3-2*p));
+  if(d>1){x=a.x-dx/d*gap;y=a.y-dy/d*gap;heading=Math.atan2(dy,dx)}
+ }
  const elapsed=walker.last?Math.max(1,Math.min(60,ms-walker.last)):31;
  const speed=walker.last?Math.min(40,Math.hypot(x-walker.x,y-walker.y)):0;
  walker.last=ms;walker.x=x;walker.y=y;
  walker.heading+=Math.atan2(Math.sin(heading-walker.heading),Math.cos(heading-walker.heading))*(1-Math.exp(-elapsed/140));
  if(!reduced){walker.step+=speed/30;}
- const ca=Math.cos(walker.heading),sa=Math.sin(walker.heading),size=.5*Math.max(.82,Math.min(1.3,innerHeight/930));
- const pt=(f,s)=>[x+(f*ca-s*sa)*size,y+(f*sa+s*ca)*size];
- function stroke(color,width,points){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();points.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.stroke();}
- function dot(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.fill();}
+
+ const g=ctx, tau=Math.PI*2;
+function line(p,col,w){g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+function disc(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+const green='#35ff71',hot='#beffb9';
+const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
+function spider(x,y,scale,angle,step,motion,child=false){
+ g.save();g.translate(x,y);g.scale(scale,scale);g.rotate(angle);
+ const hair=Math.max(.44,.84/scale);
+ g.shadowColor=child?'#e7f89d':'#00ff69';g.shadowBlur=child?3:scale*2.2;
+ for(const side of [-1,1])for(let i=0;i<4;i++){
+ const phase=(step+(i%2)*.5+(side>0?.5:0)+i*.033)%1;
+ const f=clamp(phase/.41),rise=Math.sin(f*Math.PI)*motion;
+ const swing=(phase<.41?(.5-smooth(f)):(phase-.705)/.59)*motion;
+ const stride=swing*26;
+ const hip=[side*1.35,[-5.7,-3,3,5.7][i]];
+ const knee=[side*([10,24,24,10][i]+rise*6+stride*(i<2?.21:-.21)),[-25,-12,12,25][i]+stride*.59];
+ const toe=[side*([25,40,40,25][i]-rise*8),[-34,-10,10,34][i]+stride*(i===0||i===3?1:.72)];
+ line([hip,knee,toe],green,hair);
+ for(const p of [knee,toe])disc(...p,Math.max(.79,1.14/scale),hot)
+ }
+ // Armoured chassis from the original, in R-05's local coordinates.
+ g.shadowColor=child?'#ffde84':'#36aaff';g.shadowBlur=child?4:scale*5;
+ const hull=[[-2.8,11.5],[-5.8,7],[-5.8,-6.8],[-3.4,-12],[3.4,-12],[5.8,-6.8],[5.8,7],[2.8,11.5]];
+ const metal=g.createLinearGradient(-6,0,6,0);
+ metal.addColorStop(0,'#07274f');metal.addColorStop(.52,child?'#48cbbe':'#1479e3');metal.addColorStop(1,'#093461');
+ g.beginPath();hull.forEach(([px,py],i)=>i?g.lineTo(px,py):g.moveTo(px,py));g.closePath();g.fillStyle=metal;g.fill();
+ line([...hull,hull[0]],'#55cfff',hair*.86);
+ g.shadowBlur=0;
+ line([[-2.1,7],[-2.1,-5]],'#2f9dff',hair*.55);
+ line([[2.1,7],[2.1,-5]],'#125fa8',hair*.55);
+ disc(0,-8.7,Math.max(1.3,1.05/scale),'#d7faff');
+ g.restore()
+}
  ctx.save();ctx.globalAlpha=1;
- if(scan.bridge){ctx.setLineDash([2,5]);stroke('#ffa1dc70',1,[[a.x,a.y],[b.x,b.y]]);ctx.setLineDash([]);}
- for(const side of [-1,1]) for(let j=0;j<4;j++){
-  const id=side+':'+j, phase=walker.step+(j%2)*.5+(side===1?.5:0), cycle=Math.floor(phase), f=phase-cycle;
-  const hip=pt(-11+j*5.7,side*(3.3+(j%2))), neutral=pt(-32+j*18,side*(24+((j+1)%2)*7));
-  let leg=crawlerFeet.get(id);
-  if(!leg||Math.hypot(leg.anchor[0]-hip[0],leg.anchor[1]-hip[1])>76*size){leg={anchor:neutral,cycle,from:neutral};crawlerFeet.set(id,leg)}
-  if(leg.cycle!==cycle){leg.from=leg.anchor;leg.anchor=neutral;leg.cycle=cycle}
-  const move=Math.min(1,f/.34), e=move*move*(3-2*move);
-  const foot=[leg.from[0]+(leg.anchor[0]-leg.from[0])*e,leg.from[1]+(leg.anchor[1]-leg.from[1])*e];
-  const vx=foot[0]-hip[0],vy=foot[1]-hip[1],d=Math.max(1,Math.hypot(vx,vy));
-  const bow=side*(j<2?1:-1)*Math.max(2,Math.min(15,18-d*.17))*size;
-  const knee=[hip[0]+vx*.51-vy/d*bow,hip[1]+vy*.51+vx/d*bow];
-  const hinge=[hip[0]+(knee[0]-hip[0])*.42,hip[1]+(knee[1]-hip[1])*.42];
-  ctx.shadowColor=side===1?'#f978cb':'#70edc4';ctx.shadowBlur=4;
-  stroke(side===1?'#e796cd':'#88d4c6',1.22,[hip,hinge,knee]);
-  stroke(side===1?'#f4badc':'#b8e4d7',.96,[knee,foot]);
-  ctx.shadowBlur=0;dot(knee,1.9,side===1?'#ffc9ef':'#b3ffdb');dot(hinge,1.35,'#9dacbe');
-  if(move>=1){stroke(side===1?'#ff88d8':'#7df4c8',1.25,[[foot[0]-2,foot[1]],[foot[0]+2,foot[1]]]);}
- }
- const body=[pt(-12,-4),pt(-7,-6),pt(7,-6),pt(13,-3),pt(13,3),pt(7,6),pt(-7,6),pt(-12,4),pt(-12,-4)];
- ctx.fillStyle='#192532';ctx.beginPath();body.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.fill();stroke('#a5d6d4',1.1,body);stroke('#f3afd3',1.2,[pt(-7,-3),pt(6,-3)]);dot(pt(9,0),2.3,'#9efae3');
+ if(scan.bridge&&!scan.scan){ctx.setLineDash([4,6]);line([[a.x,a.y],[b.x,b.y]],'#75ff6f94',1.25);ctx.setLineDash([])}
+ const stride=scan.scan||reduced?0:smooth(u/.04)*smooth((1-u)/.04);
+ spider(x,y,s,walker.heading+Math.PI/2,walker.step,stride);
  if(scan.scan){
-  const q=scan.scanProgress,sweep=Math.sin(q*Math.PI*2)*4.5;
-  ctx.globalCompositeOperation='screen';ctx.shadowColor='#ff43b6';ctx.shadowBlur=11;
-  stroke('#ff51bc9e',4,[pt(13,0),[a.x,a.y+sweep]]);ctx.shadowBlur=0;stroke('#fdf4ff',1,[pt(13,0),[a.x,a.y+sweep]]);
-  ctx.strokeStyle='#ff84cf';ctx.lineWidth=1;ctx.beginPath();ctx.arc(a.x,a.y,6+q*12,0,Math.PI*2);ctx.stroke();dot([a.x,a.y+sweep],1.6,'#ffd7fa');
+  const age=(scan.scanProgress||0)*((stations[stepNow]?.pause??19000)-650);
+  if(age<1530){
+   const f=clamp((age-160)/1060),u=smooth(f),fromX=x+(a.x-x)*.16,fromY=y+(a.y-y)*.16;
+   const lift=reduced?0:Math.sin(Math.PI*f)*10+Math.abs(Math.sin(f*Math.PI*5))*2.3*(1-f);
+   const childX=reduced?a.x:fromX+(a.x-fromX)*u,childY=(reduced?a.y:fromY+(a.y-fromY)*u)-lift;
+   g.save();g.globalAlpha=Math.min(1,Math.max(0,(1530-age)/230));
+   spider(childX,childY,s*.44,heading+Math.PI/2,f*2.35,reduced?0:Math.sin(Math.PI*f)*.9,true);
+   if(!reduced&&f>0&&f<.45){
+    g.shadowColor='#ffe490';g.shadowBlur=5;
+    disc(childX-3,childY-3,.9,'#ffec9e');
+    disc(childX+2,childY-5,.65,'#9bffdc');
+   }
+   g.restore();
+  }
  }
- ctx.restore();
+ ctx.restore()
 }
 function drawMark(q){
  if(!marks.has(q.i))return;
@@ -174,52 +293,269 @@ function drawMark(q){
  ctx.stroke();ctx.restore();
 }
 
-let w,h,dpr,yaw=-.28,pitch=-.12,targetZoom=1,zoom=1,selected=-1,hover=-1,drag=null,coords=[],mx=-1,my=-1,last=0;
-function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(1.65,devicePixelRatio||1);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
-addEventListener('resize',resize);resize();
-function pick(x,y){let i=-1,d=13*13;for(const p of coords){const v=(p.x-x)**2+(p.y-y)**2;if(v<=d){d=v;i=p.i}}return i}
-function select(i){selected=i;card.hidden=true;c.dataset.selected=String(i);showNote(i);}
-function reset(){yaw=-.28;pitch=-.12;zoom=targetZoom=1;select(-1);c.dataset.zoom='1'}
-c.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!drag)return;const dx=mx-drag.x,dy=my-drag.y;drag.sum+=Math.abs(dx)+Math.abs(dy);if(!drag.orbit){drag.x=mx;drag.y=my;return}yaw+=dx*.008;pitch=Math.max(-1.45,Math.min(1.45,pitch+dy*.008));drag.x=mx;drag.y=my;c.dataset.orbit=String(yaw)});
+let w,h,dpr,hover=-1,drag=null,coords=[],mx=-1,my=-1,last=0,panes=[];
+const newCamera=()=>({yaw:-.18,pitch:-.10,targetZoom:1,zoom:1,autoZoom:1,autoX:0,autoY:0,manualUntil:0,smoothX:0,smoothY:0,lastHandMove:0});
+const cameras=[newCamera(),newCamera()];
+const displayFor=p=>dualDisplays?p.display:0;
+const validDisplay=i=>dualDisplays&&i===1?1:0;
+const mouseDisplay=(x,y)=>panes.findIndex(p=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h);
+const clampPitch=p=>Math.max(-1.45,Math.min(1.45,p));
+function setZoom(i,amount){const cam=cameras[validDisplay(i)];if(performance.now()>=cam.manualUntil&&Math.abs(cam.autoZoom-1)>.001){cam.zoom=Math.min(2.6,Math.max(.5,cam.zoom*cam.autoZoom));cam.targetZoom=cam.zoom;cam.autoZoom=1;}cam.manualUntil=performance.now()+18000;cam.targetZoom=Math.min(2.6,Math.max(.5,cam.targetZoom*Math.exp(amount)));c.dataset.zoom=cam.targetZoom.toFixed(3);}
+const starfield=document.createElement('canvas'), starsCtx=starfield.getContext('2d',{alpha:false});
+const glowAtlas=new Map(), glints=[];let dualDisplays=false;
+function makeStarfield(){
+ starfield.width=Math.max(2,Math.round(w*.62));starfield.height=Math.max(2,Math.round(h*.62));
+ const sw=starfield.width,sh=starfield.height,b=starsCtx;glints.length=0;
+ b.fillStyle='#000000';b.fillRect(0,0,sw,sh);
+ let ss=824119;
+ const r=()=>((ss=(Math.imul(ss,1664525)+1013904223)|0)>>>0)/4294967296;
+ for(let i=0;i<(dualDisplays?1350:810);i++){
+  const x=r()*sw,y=r()*sh,f=r(),sz=f>.98?1.18:f>.9?.82:.35+r()*.33;
+  const hue=r(),rgb=hue>.82?'171,214,255':hue<.17?'228,196,255':'207,225,249';
+  b.fillStyle='rgba('+rgb+','+(.115+f*.39)+')';
+  if(f>.935)glints.push({x:x/sw,y:y/sh,rgb,sz,phase:(i*2.39996323)%8,period:7+((i*37)%57)*.17});
+  b.beginPath();b.arc(x,y,sz,0,Math.PI*2);b.fill();
+ }
+}
+function paintGlints(ms){
+ if(reduced)return;
+ const sec=ms/1000;
+ for(const p of glints){
+  const u=((sec+p.phase)%p.period)/1.6;
+  if(u>=1)continue;
+  const pulse=Math.sin(u*Math.PI)**2;
+  ctx.fillStyle='rgba('+p.rgb+','+(.45*pulse)+')';
+  ctx.beginPath();ctx.arc(p.x*w,p.y*h,1.05+(.7*pulse),0,Math.PI*2);ctx.fill();
+ }
+}
+function hubGlow(tone){
+ if(glowAtlas.has(tone.node))return glowAtlas.get(tone.node);
+ const glow=document.createElement('canvas');glow.width=glow.height=84;
+ const g=glow.getContext('2d');const r=g.createRadialGradient(42,42,1,42,42,42);
+ for(const [f,a] of [[0,.76],[.19,.44],[.39,.19],[.68,.06],[1,0]])r.addColorStop(f,'rgba('+tone.rgb+','+a+')');
+ g.fillStyle=r;g.fillRect(0,0,84,84);glowAtlas.set(tone.node,glow);return glow;
+}
+function resize(){const previous=dualDisplays;w=innerWidth;h=innerHeight;dualDisplays=splitEnabled&&w>=760&&regions.length>1;
+ panes=dualDisplays?[{x:0,y:0,w:w*.5,h},{x:w*.5,y:0,w:w*.5,h}]:[{x:0,y:0,w,h}];
+ if(previous!==dualDisplays&&real.nodes.length)buildGraph(real);
+ document.body.classList.toggle('dual-display',dualDisplays);dpr=Math.min(1.65,devicePixelRatio||1);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);makeStarfield();}
+addEventListener('resize',resize);
+function pick(x,y){const display=mouseDisplay(x,y);if(display<0)return -1;let i=-1,d=13*13;for(const p of coords){if(displayFor(pts[p.i])!==display)continue;const v=(p.x-x)**2+(p.y-y)**2;if(v<=d){d=v;i=p.i}}return i;}
+function select(i){selected=i;card.hidden=true;c.dataset.selected=String(i);showNote(i)}
+function reset(i){Object.assign(cameras[validDisplay(i)],newCamera());select(-1);c.dataset.zoom='1';}
+c.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!drag)return;const dx=mx-drag.x,dy=my-drag.y;drag.sum+=Math.abs(dx)+Math.abs(dy);drag.x=mx;drag.y=my;if(!drag.orbit)return;const cam=cameras[drag.display];cam.yaw+=dx*.008;cam.pitch=clampPitch(cam.pitch+dy*.008);cam.lastHandMove=performance.now();cam.manualUntil=cam.lastHandMove+18000;c.dataset.orbit=String(cam.yaw);});
 c.addEventListener('pointerleave',()=>{mx=my=-1});
-c.addEventListener('pointerdown',e=>{if(e.button!==0&&e.button!==1)return;drag={x:e.clientX,y:e.clientY,sum:0,button:e.button,orbit:!desktopInputReady};if(e.button===1)e.preventDefault();if(drag.orbit)c.classList.add('drag');try{c.setPointerCapture?.(e.pointerId)}catch{}});
+c.addEventListener('pointerdown',e=>{if(e.button!==0&&e.button!==1)return;const display=mouseDisplay(e.clientX,e.clientY);if(display<0)return;drag={x:e.clientX,y:e.clientY,sum:0,button:e.button,display,orbit:true};if(e.button===1)e.preventDefault();if(drag.orbit)c.classList.add('drag');try{c.setPointerCapture?.(e.pointerId)}catch{}});
 c.addEventListener('pointerup',e=>{if(drag&&drag.button===0&&drag.sum<6){const n=pick(e.clientX,e.clientY);select(n===selected?-1:n)}drag=null;c.classList.remove('drag')});
-c.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});c.addEventListener('pointercancel',()=>{drag=null;c.classList.remove('drag')});c.addEventListener('dblclick',reset);
-c.addEventListener('wheel',e=>{e.preventDefault();targetZoom=Math.min(2.6,Math.max(.5,targetZoom*Math.exp(-e.deltaY*.0011)));c.dataset.zoom=targetZoom.toFixed(3)},{passive:false});
-addEventListener('keydown',e=>{if(e.key==='Escape')reset()});
+c.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});c.addEventListener('pointercancel',()=>{drag=null;c.classList.remove('drag')});
+c.addEventListener('dblclick',e=>reset(mouseDisplay(e.clientX,e.clientY)));
+c.addEventListener('wheel',e=>{e.preventDefault();setZoom(mouseDisplay(e.clientX,e.clientY),-e.deltaY*.0011);},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='Escape'){for(const cam of cameras)Object.assign(cam,newCamera());select(-1);}});
+let decodeJob=null,lastDecodeKey='';
+const decodePanel=document.createElement('aside');
+decodePanel.id='scan-decode';decodePanel.hidden=true;decodePanel.setAttribute('aria-hidden','true');
+const decodeStatus=document.createElement('div'),decodeTitle=document.createElement('b'),decodeText=document.createElement('pre');
+const decodeMeter=document.createElement('div'),decodeFill=document.createElement('i');
+decodeStatus.className='decode-status';decodeMeter.className='decode-meter';decodeMeter.append(decodeFill);
+decodePanel.append(decodeStatus,decodeTitle,decodeMeter,decodeText);document.body.appendChild(decodePanel);
 
-const desktopInputReady=false; let smoothX=0,smoothY=0,lastHandMove=0,demoSpeed=1,demoTime=0;const bar=document.createElement('div');bar.id='demo-controls';bar.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;color:#cdd3db;font:12px system-ui;max-width:96vw;flex-wrap:wrap;justify-content:center;z-index:2';document.body.appendChild(bar);
-const named=document.createElement('span');named.textContent='LOKAL DEMO · KUN EKSEMPELDATA';named.style.letterSpacing='.1em';bar.appendChild(named);
-for(const [label,action] of [['1× tempo',b=>{demoSpeed=demoSpeed===4?1:4;b.textContent=demoSpeed+'× tempo';b.setAttribute('aria-pressed',String(demoSpeed===4))}],['Pause',b=>{demoSpeed=demoSpeed===0?1:0;b.textContent=demoSpeed?'Pause':'Fortsæt';b.setAttribute('aria-pressed',String(demoSpeed===0))}]]){
- const btn=document.createElement('button');btn.textContent=label;btn.type='button';btn.setAttribute('aria-pressed','false');btn.style.cssText='background:#282a31;color:#f0f3f5;border:1px solid #565d66;border-radius:6px;padding:5px 10px;cursor:pointer';btn.addEventListener('click',()=>action(btn));bar.appendChild(btn)
+const decodeRows=4;
+let activeDecodeRows=[];
+const baby=document.createElement('span');
+baby.className='decode-baby';baby.hidden=true;
+baby.innerHTML='<svg viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g class="baby-legs baby-leg-a" stroke="#64ff9d" stroke-width="1.25" stroke-linecap="round"><path d="M12 9 7 4 3 2M17 9 21 5 26 5M12 14 6 16 2 21M17 15 21 19 24 22"/></g><g class="baby-legs baby-leg-b" stroke="#64ff9d" stroke-width="1.25" stroke-linecap="round"><path d="M11 11 5 9 1 9M12 15 8 20 7 23M17 10 23 8 27 9M17 13 23 14 27 16"/></g><path d="M10 8 17 7 21 10 21 13 17 16 10 15 8 12Z" fill="#1154a4" stroke="#8dedff" stroke-width="1.2"/><circle cx="18" cy="11.5" r="1.5" fill="#e1ffff"/></svg>';
+decodePanel.append(baby);
+function decodingLines(text,cols){
+ return Array.from({length:Math.min(decodeRows,Math.max(1,Math.ceil(text.length/cols)))},(_,i)=>text.slice(i*cols,(i+1)*cols));
+}
+
+const babyPaths=[
+ [[0,0],[.12,.15],[.21,.34],[.36,.34],[.51,.60],[.59,.70],[.73,.70],[.85,.89],[1,1]],
+ [[0,0],[.17,.23],[.28,.45],[.42,.45],[.58,.65],[.67,.82],[.80,.82],[.91,.95],[1,1]],
+ [[0,0],[.14,.20],[.24,.39],[.38,.39],[.51,.55],[.62,.76],[.78,.76],[.88,.89],[1,1]]
+];
+function babyPose(lines,progress,seed=0){
+ const weights=lines.map(r=>r.length+15),total=weights.reduce((sum,w)=>sum+w,0);
+ let left=Math.max(0,Math.min(.999999,progress))*total,row=0;
+ while(row<weights.length-1&&left>=weights[row])left-=weights[row++];
+ const t=left/weights[row],keys=babyPaths[(seed+row)%babyPaths.length];
+ let i=1;while(i<keys.length-1&&t>keys[i][0])i++;
+ const [ta,a]=keys[i-1],[tb,b]=keys[i],u=Math.max(0,Math.min(1,(t-ta)/(tb-ta))),smooth=u*u*(3-2*u);
+ const length=lines[row].length,stuck=a===b;
+ const frontier=progress>=1?length:length*(a+(b-a)*smooth);
+ const setback=stuck?Math.min(2.2,length*.065)*Math.sin(Math.PI*u)**2:0;
+ const sway=stuck?Math.sin(2*Math.PI*u)*2.1:Math.sin(u*Math.PI*4)*.8;
+ const tilt=stuck?Math.sin(u*Math.PI*2)*16-7:Math.sin(u*Math.PI*3)*6;
+ return {row,frontier,col:Math.max(0,frontier-setback),sway,tilt,state:stuck?'thinking':'working',u};
+}
+function crawlText(job,progress){
+ const lines=job.lines;
+ const pose=babyPose(lines,progress,job.seed),currentRow=pose.row;
+ if(activeDecodeRows.length!==lines.length){
+  decodeText.replaceChildren();
+  activeDecodeRows=lines.map(()=>{
+   const row=document.createElement('span'), plain=document.createElement('span'), coded=document.createElement('span');
+   row.className='crawl-line';plain.className='decoded-letters';coded.className='coded-letters';
+   row.append(plain,coded);decodeText.append(row);return {plain,coded};
+  });
+ }
+ for(let r=0;r<lines.length;r++){
+  const chars=lines[r],start=r*job.cols;
+  const n=r<currentRow?chars.length:r>currentRow?0:Math.min(chars.length,Math.floor(pose.frontier));
+  activeDecodeRows[r].plain.textContent=chars.slice(0,n).join('');
+  activeDecodeRows[r].coded.textContent=chars.slice(n).map((ch,i)=>{
+   if(/\s/.test(ch))return ch;
+   const near=r===currentRow&&n+i<pose.frontier+4;
+   return cipher[((start+n+i)*17+job.seed+(near?job.frame*3:0))%cipher.length];
+  }).join('');
+ }
+ const changedLine=job.row!==currentRow;job.row=currentRow;
+ baby.dataset.motion=pose.state;
+ baby.dataset.spark=pose.state==='working'&&pose.u>.56&&pose.u<.82?'yes':'no';
+ baby.style.transition=changedLine?'none':'left 83ms linear, top 83ms linear, rotate 83ms linear';
+ baby.style.left='calc(14px + '+pose.col.toFixed(2)+'ch)';
+ baby.style.top=(decodeText.offsetTop+currentRow*19+5+pose.sway)+'px';
+ baby.style.rotate=pose.tilt.toFixed(1)+'deg';
+ baby.hidden=false;
+}
+const cipher='\u16a0\u16b1\u16b7\u16c1\u16d2\u16df\u16e5\u25a0\u25c8\u22a0\u22c7\u2206\u221e\u2318\u2301#%01346789<>/!?';
+function excerpt(text){
+ const plain=text.replace(/^\uFEFF/,'').replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/,'');
+ const words=plain.split(/\r?\n/).filter(s=>!/(?:password|passphrase|api[ _-]?key|secret|access[ _-]?token|adgangskode|bearer\s|-----BEGIN)\b/i.test(s))
+  .map(s=>s.trim().replace(/^(?:#{1,6}\s+|[-*]\s+|>\s*)/,'')).filter(s=>s&&!/^(?:~~~|\x60{3}|---)/.test(s));
+ return words.join('  ').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/[ \t]+/g,' ').trim();
+}
+function glyphs(characters,progress,frame){
+ return characters.map((ch,i)=>/\s/.test(ch)||((i+(i%7)*3)/Math.max(1,characters.length))<progress||progress>=1
+   ? ch:cipher[(i*17+frame*11+(i%7)*frame)%cipher.length]).join('');
+}
+function stopDecode(){if(!decodeJob&&decodePanel.hidden)return;decodeJob=null;decodePanel.hidden=true;decodeText.textContent='';decodeTitle.textContent='';baby.hidden=true;activeDecodeRows=[];}
+function displayDecode(job,now){
+ const grant=job.grantedAt??Infinity,unseal=grant+760,age=now-job.opened,decodeLength=14400;
+ const progress=reduced&&now>=unseal?1:Math.max(0,Math.min(1,(now-unseal)/decodeLength));
+ const frame=Math.floor((now-job.opened)/67);
+ let stage, status, message, meter;
+ if(job.error){stage='error';status=job.error;message='';meter=0;}
+ else if(job.retry&&age>=560&&age<1820){stage='denied-sim';status='ACCESS DENIED';message='SIMULATION · READ ACCESS DENIED';meter=.16;}
+ else if(job.retry&&age>=1820&&now<grant){stage='retry';status='RETRYING \u00b7 TRYING AGAIN';message='';meter=.20;}
+ else if(now-job.opened<530){stage='launch';status='01 / 05   RELEASING THE SPIDERLING';message='';meter=.07;}
+ else if(now<grant){stage='opening';status='01 / 05   OPENING FILE';message='';meter=Math.min(.18,(now-job.opened)/5400);}
+ else if(now<unseal){stage='access';status='02 / 05   READ ACCESS GRANTED';message='READ-ONLY';meter=.24;}
+ else if(progress<1){
+  stage='decoding';status='03 / 05   DECODING · '+Math.floor(progress*100)+' %';
+  message='';meter=.24+progress*.65;
+ }else if(age>=(job.retry?19450:17450)&&now>=unseal+decodeLength){
+  stage='secured';status='05 / 05   FILE ENCRYPTED AND SECURED';
+  message='SIMULATION · FILE UNCHANGED';meter=1;
+ }else{
+  stage='approved';status='04 / 05   \u2713 DECODED AND VERIFIED';
+  message=job.visible.length?job.lines.map(row=>row.join('')).join('\n'):'No preview text.';meter=1;
+ }
+ if(job.stage===stage&&(stage!=='decoding'&&stage!=='opening'||job.frame===frame))return;
+ job.stage=stage;job.frame=frame;
+ decodePanel.dataset.stage=stage;decodePanel.classList.toggle('decoded',stage==='approved'||stage==='secured');
+ decodeStatus.textContent=status;
+ decodeFill.style.transform='scaleX('+meter+')';decodePanel.hidden=false;
+ if(stage==='decoding'&&job.visible.length){crawlText(job,progress);}
+ else{baby.hidden=true;decodeText.textContent=message;activeDecodeRows=[];}
+}
+function animateDecode(scan,now){
+ if(!scan?.scan||!pts[scan.a]||selected>=0||real!==exampleGraph){stopDecode();return;}
+ const key=cycle+':'+stepNow+':'+scan.a;
+ if(lastDecodeKey!==key){
+  stopDecode();lastDecodeKey=key;
+  const p=pts[scan.a],pane=panes[displayFor(p)];
+  if(!pane)return;
+  decodePanel.style.left=(pane.x+pane.w*.5)+'px';
+  decodePanel.style.top=(pane.y+78)+'px';
+  const panelWidth=Math.min(420,pane.w*.84);
+  decodePanel.style.width=panelWidth+'px';
+  decodeTitle.textContent=p.label;
+  const cols=Math.min(42,Math.max(12,Math.floor((panelWidth-34)/6.7)));
+  const chars=Array.from(real.nodes[p.i].sample),fit=cols*decodeRows;
+  const visible=chars.length>fit?[...chars.slice(0,fit-1),'…']:chars;
+  decodeJob={visible,cols,lines:decodingLines(visible,cols),opened:now,grantedAt:now+(scan.retry?2650:770),retry:!!scan.retry,frame:-1,seed:(p.i*13)%cipher.length};
+ }
+ const job=decodeJob;if(!job)return;
+ displayDecode(job,now);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function areaFraming(count){
+ if(count<=6)return .96;
+ if(count<20)return 1;
+ return 1.10+.19*Math.min(1,Math.log(count/20)/Math.log(8));
+}
+function autoFocus(i,scan,now){
+ const p=scan&&pts[scan.a],cam=cameras[i];
+ if(!p||displayFor(p)!==i||reduced||drag?.display===i||now<cam.manualUntil||selected>=0||(scan.bridge&&!scan.scan))return null;
+ return regions[p.zone];
+}
 function draw(ms){
-requestAnimationFrame(draw);const moving=performance.now()-lastHandMove<230;if(ms-last<(moving?12:28))return;
-const elapsed=Math.min(55,ms-last);last=ms;
-const k=1-Math.exp(-elapsed/27);yaw+=smoothX*k;smoothX*=1-k;pitch=Math.max(-1.45,Math.min(1.45,pitch+smoothY*k));smoothY*=1-k;if(!drag&&!reduced&&selected<0&&performance.now()-lastHandMove>1300)yaw+=elapsed*.000060;
-zoom+=(targetZoom-zoom)*.18;
-const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-const centerX=w*.5,centerY=h*.465;
- ctx.fillStyle='#1c1c1c';ctx.fillRect(0,0,w,h);
- const projected=pts.map(p=>{const f=reduced?0:Math.sin(ms*.00045+p.phase)*.008;const a=p.x*cy+(p.z+f)*sy,b=(p.z+f)*cy-p.x*sy,y=p.y*cp-b*sp,z=p.y*sp+b*cp;const s=3.45/(3.45-z);return {i:p.i,x:a*s,y:y*s,z,s}});
+requestAnimationFrame(draw);const now=performance.now(),moving=cameras.some(cam=>now-cam.lastHandMove<230);if(ms-last<(moving?12:28))return;
+const elapsed=Math.min(55,ms-last);last=ms;demoTime+=elapsed*demoSpeed;const scan=tickSpider(demoTime);
+const k=1-Math.exp(-elapsed/27);
+for(let i=0;i<panes.length;i++){
+ const cam=cameras[i];
+ cam.yaw+=cam.smoothX*k;cam.smoothX*=1-k;cam.pitch=clampPitch(cam.pitch+cam.smoothY*k);cam.smoothY*=1-k;
+ if(!reduced&&drag?.display!==i&&(selected<0||displayFor(pts[selected])!==i)&&now-cam.lastHandMove>1300)cam.yaw+=elapsed*(i===0?.000060:-.000047);
+ const focus=autoFocus(i,scan,now);
+ cam.zoom+=(cam.targetZoom-cam.zoom)*.18;
+ cam.autoZoom+=((focus?areaFraming(focus.ids.length):1)-cam.autoZoom)*(1-Math.exp(-elapsed/1750));
+}
+ctx.drawImage(starfield,0,0,w,h);paintGlints(ms);
+coords=new Array(pts.length);
+for(let i=0;i<panes.length;i++){
+ const pane=panes[i],cam=cameras[i],group=dualDisplays?pointGroups[i]:pts;
+ const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+ const centerX=pane.x+pane.w*.50,centerY=pane.y+pane.h*.50;
+ const projected=group.map(p=>{const f=reduced?0:Math.sin(ms*.00045+p.phase)*.008;const a=p.x*cy+(p.z+f)*sy,b=(p.z+f)*cy-p.x*sy,y=p.y*cp-b*sp,z=p.y*sp+b*cp;const s=3.0/(3.0-z);return {i:p.i,x:a*s,y:y*s,z,s}});
+ if(!projected.length)continue;
  const xs=projected.map(p=>p.x),ys=projected.map(p=>p.y);
  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
- const usedW=w*(w/h>1.3?.89:.91),usedH=h*.84;
- const scaleX=usedW/Math.max(.15,maxX-minX)*zoom,scaleY=usedH/Math.max(.15,maxY-minY)*zoom;
+ const usedW=pane.w*(dualDisplays?.78:.89),usedH=pane.h*(dualDisplays?.57:.62);
+ const scaleX=usedW/Math.max(.15,maxX-minX)*cam.zoom,scaleY=usedH/Math.max(.15,maxY-minY)*cam.zoom;
  const midX=(minX+maxX)*.5,midY=(minY+maxY)*.5;
- coords=projected.map(p=>({...p,x:centerX+(p.x-midX)*scaleX,y:centerY+(p.y-midY)*scaleY}));
- c.dataset.fit=(usedW/w).toFixed(2)+':'+(usedH/h).toFixed(2);
+ const focus=autoFocus(i,scan,now), anchor=focus&&projected.find(p=>p.i===focus.root);
+ const shift=anchor&&focus.ids.length>=20?Math.max(0,cam.autoZoom-1)*1.8:0;
+ const pan=1-Math.exp(-elapsed/1200);
+ cam.autoX+=((anchor?-(anchor.x-midX)*scaleX*shift:0)-cam.autoX)*pan;
+ cam.autoY+=((anchor?-(anchor.y-midY)*scaleY*shift:0)-cam.autoY)*pan;
+ for(const p of projected)coords[p.i]={...p,x:centerX+cam.autoX+(p.x-midX)*scaleX*cam.autoZoom,y:centerY+cam.autoY+(p.y-midY)*scaleY*cam.autoZoom};
+}
+function clipScreens(i){ctx.beginPath();for(let j=0;j<panes.length;j++){if(i!==undefined&&i!==j)continue;const p=panes[j];ctx.rect(p.x,p.y,p.w,p.h);}ctx.clip();}
+function drawBridge(a,b){const p=coords[a],q=coords[b];ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);}
+ctx.save();clipScreens();
 hover=drag?-1:pick(mx,my);
 const hot=selected>=0?selected:hover;
 let connected=hot>=0?new Set(pts[hot].neighbors):null;
-for(const [a,b] of links){const p=coords[a],q=coords[b],hi=hot===a||hot===b;const opacity=hi?.75:hot>=0?.085:Math.min(.44,.26+(p.z+q.z)*.10);const tone=(hubs3.get(a)??hubs3.get(b)??shade(pts[a])).rgb;ctx.strokeStyle='rgba('+tone+','+(hi?.82:opacity*.86)+')';ctx.lineWidth=hi?1.25:.75;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
-for(const q of coords.slice().sort((a,b)=>a.z-b.z)){const p=pts[q.i];const hi=q.i===hot,link=connected?.has(q.i);let r=(p.kind===2?(p.grp===2?6.5:3.85):1.85)*q.s*(.83+Math.min(w,h)/4200);if(hi)r+=2.8;if(link)r+=.8;
-ctx.globalAlpha=hot<0||hi||link?p.alpha:.29;const mainTone=hubs3.get(q.i), tone=mainTone??shade(p);if(mainTone)r=Math.max(r,(7.2+(hi?1.8:0))*q.s);ctx.fillStyle=hi||link||p.kind===2?tone.light:tone.node;ctx.beginPath();ctx.arc(q.x,q.y,r,0,6.28319);ctx.fill();if(mainTone){ctx.strokeStyle=mainTone.node;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(q.x,q.y,r+2.7,0,6.28319);ctx.stroke()}
+for(let screen=0;screen<panes.length;screen++){ctx.save();clipScreens(screen);
+for(const [a,b] of links){if(displayFor(pts[a])!==screen||displayFor(pts[b])!==screen)continue;const p=coords[a],q=coords[b],hi=hot===a||hot===b;const opacity=hi?.75:hot>=0?.085:Math.min(.56,Math.max(.13,.33+(p.z+q.z)*.22));const same=pts[a].zone===pts[b].zone;if(!same&&!hi)continue;const tone=same?shadeArea(pts[a]).rgb:'174,184,199';if(!same)ctx.setLineDash([2,4]);ctx.strokeStyle='rgba('+tone+','+(hi?.82:opacity*.86)+')';ctx.lineWidth=hi?1.25:.75;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();if(!same)ctx.setLineDash([])}
+ctx.setLineDash([2,5]);for(const [a,b] of zoneLinks){if(displayFor(pts[a])!==screen)continue;const p=coords[a],q=coords[b];ctx.strokeStyle='rgba('+shadeArea(pts[a]).rgb+',.19)';ctx.lineWidth=.75;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}ctx.setLineDash([]);ctx.restore();}
+ctx.setLineDash([3,8]);
+for(const {a,b,cross} of (dualDisplays?backboneSplit:backboneSingle)){
+ const active=scan?.bridge&&!scan.scan&&edgeKey(a,b)===edgeKey(scan.a,scan.b);
+ if(active)continue; // The spider draws its actual route over the quiet backbone.
+ const focus=a===hot||b===hot;
+ ctx.strokeStyle=cross?(focus?'rgba(130,190,224,.40)':'rgba(130,190,224,.27)'):(focus?'rgba(167,196,178,.28)':'rgba(167,196,178,.12)');
+ ctx.lineWidth=cross?1:.8;ctx.beginPath();drawBridge(a,b);ctx.stroke();
+}
+ctx.setLineDash([]);
+for(let screen=0;screen<panes.length;screen++){ctx.save();clipScreens(screen);
+for(const q of coords.filter(q=>displayFor(pts[q.i])===screen).sort((a,b)=>a.z-b.z)){const p=pts[q.i];const hi=q.i===hot,link=connected?.has(q.i);let r=(p.kind===2?(p.grp===2?6.5:3.85):1.85)*q.s*(.83+Math.min(w,h)/4200);if(hi)r+=2.8;if(link)r+=.8;
+ctx.globalAlpha=hi||link?1:hot<0?p.alpha*Math.max(.64,Math.min(1.13,.91+q.z*.26)):.29;const mainTone=hubs3.get(q.i), tone=mainTone??shadeArea(p);if(mainTone){
+ r=Math.max(r,(8.65+(hi?1.8:0))*q.s);
+ const pulse=(!moving&&!reduced)?.92+.12*Math.sin(ms*.00145+p.phase):.94;
+ const halo=(28+r*1.05)*pulse;
+ ctx.drawImage(hubGlow(mainTone),q.x-halo,q.y-halo,halo*2,halo*2);
+ ctx.strokeStyle='rgba('+mainTone.rgb+',.57)';ctx.lineWidth=.85;ctx.beginPath();
+ ctx.moveTo(q.x-r-5,q.y);ctx.lineTo(q.x+r+5,q.y);ctx.moveTo(q.x,q.y-r-5);ctx.lineTo(q.x,q.y+r+5);ctx.stroke();
+ }ctx.fillStyle=hi||link||p.kind===2?tone.light:tone.node;ctx.beginPath();ctx.arc(q.x,q.y,r,0,6.28319);ctx.fill();if(mainTone){ctx.strokeStyle=mainTone.node;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(q.x,q.y,r+3.1,0,6.28319);ctx.stroke();if(!hi){ctx.font='600 11px system-ui';ctx.textBaseline='middle';const label=String(p.zoneLabel??'');const tx=q.x+r+9,ty=q.y+2;ctx.fillStyle='#070d1cc9';ctx.fillRect(tx-3,ty-8,ctx.measureText(label).width+6,16);ctx.fillStyle=mainTone.light;ctx.fillText(label,tx,ty);}}
 if(hi){ctx.strokeStyle=tone.light;ctx.globalAlpha=.6;ctx.lineWidth=.85;ctx.beginPath();ctx.arc(q.x,q.y,r+5,0,6.28319);ctx.stroke();
 ctx.globalAlpha=1;ctx.font='12px system-ui';ctx.textBaseline='middle';const labelX=Math.min(w-ctx.measureText(p.label).width-10,Math.max(7,q.x+r+9));const labelY=Math.min(h-13,Math.max(13,q.y-11));ctx.fillStyle='#1c1c1c';ctx.fillRect(labelX-4,labelY-9,ctx.measureText(p.label).width+8,18);ctx.fillStyle='#e2e8ea';ctx.fillText(p.label,labelX,labelY)}
 }
-demoTime+=elapsed*demoSpeed;const scan=tickSpider(demoTime);if(!moving){for(const q of coords)drawMark(q);spiderBody(scan,ms);}ctx.globalAlpha=1;c.dataset.ready=String(coords.length);
+if(!moving){for(const q of coords)if(displayFor(pts[q.i])===screen)drawMark(q);}
+ctx.restore();}
+spiderBody(scan,ms);animateDecode(scan,demoTime);ctx.globalAlpha=1;c.dataset.ready=String(coords.length);ctx.restore();
 }
 // User-selected local Markdown only. Browser CSP prohibits network requests.
 const page=document.body;
@@ -233,7 +569,7 @@ page.insertAdjacentHTML('beforeend',`<style>
 #reader p,#reader li{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:9px}#reader .note-link{border:0;background:#293847;color:#9be6f5;padding:1px 5px;border-radius:4px;cursor:pointer;font:inherit}
 #vault-state{flex-basis:100%;text-align:center;color:#a8c6d4;font-size:11px;max-width:min(600px,96vw)}#vault-browser{width:100%;margin-bottom:13px;background:#17222d;color:white;padding:7px;border-radius:6px;border:1px solid #567483}
 @media(max-width:600px){#reader{top:100px;bottom:120px;max-height:62vh}}
-</style><aside id="reader" hidden aria-label="Notevisning"><header><h1 id="note-title"></h1><button class="vault-btn" id="note-close" type="button" aria-label="Luk note">Luk</button></header><p class="path" id="note-path"></p><nav aria-label="Notevalg"><a id="open-obsidian" hidden>Åbn i Obsidian</a><button type="button" class="vault-btn" id="toggle-raw">Vis Markdown</button></nav><select id="vault-browser" aria-label="Find en note" hidden></select><article id="note-body" aria-live="polite"></article></aside>`);
+</style><aside id="reader" hidden aria-label="Note viewer"><header><h1 id="note-title"></h1><button class="vault-btn" id="note-close" type="button" aria-label="Close note">Close</button></header><p class="path" id="note-path"></p><nav aria-label="Note options"><a id="open-obsidian" hidden>Open in Obsidian</a><button type="button" class="vault-btn" id="toggle-raw">Show Markdown</button></nav><select id="vault-browser" aria-label="Find a note" hidden></select><article id="note-body" aria-live="polite"></article></aside>`);
 const $=q=>document.querySelector(q);
 const reader=$('#reader'), noteTitle=$('#note-title'), notePath=$('#note-path'), noteBody=$('#note-body'), obsidian=$('#open-obsidian'), raw=$('#toggle-raw'), browser=$('#vault-browser');
 let currentText='',asRaw=false,currentIndex=-1;
@@ -241,10 +577,10 @@ function makeButton(label,action){
  const b=document.createElement('button');b.type='button';b.className='vault-btn';b.textContent=label;b.addEventListener('click',action);return b;
 }
 const fileDialog=document.createElement('input');fileDialog.type='file';fileDialog.multiple=true;fileDialog.setAttribute('webkitdirectory','');fileDialog.hidden=true;page.appendChild(fileDialog);
-const vaultButton=makeButton('Vælg Obsidian-mappe',()=>fileDialog.click());
-const demoButton=makeButton('Tilbage til demo',restoreExample);demoButton.hidden=true;
-const browseButton=makeButton('Oversigt over noter',()=>{if(real.nodes.length)select(0)});
-const vaultState=document.createElement('span');vaultState.id='vault-state';vaultState.role='status';vaultState.textContent='Eksempelnoter · Åbn din egen mappe lokalt';
+const vaultButton=makeButton('Choose Obsidian folder',()=>fileDialog.click());
+const demoButton=makeButton('Restore demo',restoreExample);demoButton.hidden=true;
+const browseButton=makeButton('Browse notes',()=>{if(real.nodes.length)select(0)});
+const vaultState=document.createElement('span');vaultState.id='vault-state';vaultState.role='status';vaultState.textContent='Sample notes · Optional local folder';
 bar.prepend(vaultButton,browseButton);bar.append(demoButton,vaultState);
 const MAX_NODES=450, MAX_INDEX=180000, MAX_READ=1000000;
 const canonical=p=>p.replace(/\.md$/i,'').normalize('NFC').toLocaleLowerCase();
@@ -267,12 +603,12 @@ async function loadFolder(files){
  const id=++generation;
  const imported=[...files].filter(f=>/\.md$/i.test(f.name)&&f.webkitRelativePath.split('/').slice(1).length>0&&!f.webkitRelativePath.split('/').slice(1).some(p=>p.startsWith('.')));
  imported.sort((a,b)=>a.webkitRelativePath.localeCompare(b.webkitRelativePath,undefined,{numeric:true}));
- if(!imported.length){vaultState.textContent='Ingen Markdown-noter i den valgte mappe. Den nuværende graf er beholdt.';return;}
+ if(!imported.length){vaultState.textContent='No Markdown notes found. The current graph is unchanged.';return;}
  const filesNow=imported.slice(0,MAX_NODES),vault=filesNow[0].webkitRelativePath.split('/')[0];
  const nodes=filesNow.map(f=>({title:f.name.replace(/\.md$/i,''),vault,rel:f.webkitRelativePath.split('/').slice(1).join('/'),file:f}));
  const resolve=linkResolver(nodes),seen=new Set(), links=[];
  let failures=0;
- vaultState.textContent='Læser forbindelser lokalt …';
+ vaultState.textContent='Reading links locally…';
  for(let i=0;i<nodes.length;i+=18){
   await Promise.all(nodes.slice(i,i+18).map(async (n,k)=>{
    const a=i+k;
@@ -288,13 +624,13 @@ async function loadFolder(files){
  select(-1);localFiles=filesNow;resolveLink=resolve;
  buildGraph({nodes,links});crawlerFeet.clear();demoTime=0;
  reset();demoButton.hidden=false;
- vaultState.textContent=nodes.length+' lokale noter · '+links.length+' forbindelser'+(imported.length>MAX_NODES?' · viser de første '+MAX_NODES+' af '+imported.length:'')+(failures?' · '+failures+' filer kunne ikke indekseres':'')+' · ikke uploadet';
+ vaultState.textContent=nodes.length+' local notes · '+links.length+' links'+(imported.length>MAX_NODES?' · showing first '+MAX_NODES+' of '+imported.length:'')+(failures?' · '+failures+' files could not be indexed':'')+' · never uploaded';
 }
 function restoreExample(){
  generation++;select(-1);localFiles=[];fileDialog.value='';resolveLink=linkResolver(exampleGraph.nodes);
- buildGraph(exampleGraph);crawlerFeet.clear();demoTime=0;reset();demoButton.hidden=true;vaultState.textContent='Eksempelnoter · Åbn din egen mappe lokalt';
+ buildGraph(exampleGraph);crawlerFeet.clear();demoTime=0;reset();demoButton.hidden=true;vaultState.textContent='Sample notes · Optional local folder';
 }
-fileDialog.addEventListener('change',()=>loadFolder(fileDialog.files).catch(()=>{vaultState.textContent='Mappen kunne ikke læses. Prøv at vælge den igen.'}));
+fileDialog.addEventListener('change',()=>loadFolder(fileDialog.files).catch(()=>{vaultState.textContent='Could not read the folder. Please choose it again.'}));
 function appendInline(parent,text,n){
  let last=0;
  for(const m of text.matchAll(/\[\[([^\[\]\n]+)\]\]/g)){
@@ -327,8 +663,8 @@ async function showNote(i){
  const serial=++selectedRead;currentIndex=i;
  if(i<0){reader.hidden=true;noteBody.replaceChildren();currentText='';obsidian.hidden=true;obsidian.removeAttribute('href');return;}
  const n=real.nodes[i];if(!n)return;
- asRaw=false;raw.textContent='Vis Markdown';reader.hidden=false;
- noteTitle.textContent=n.title;notePath.textContent=n.file?n.rel:'Fiktiv note · '+n.vault;
+ asRaw=false;raw.textContent='Show Markdown';reader.hidden=false;
+ noteTitle.textContent=n.title;notePath.textContent=n.file?n.rel:'Fictional note · '+n.vault;
  browser.hidden=false;
  if(browser.dataset.version!==String(generation)||!browser.options.length){
   browser.replaceChildren(...real.nodes.map((item,k)=>new Option(item.title,String(k))));
@@ -337,16 +673,29 @@ async function showNote(i){
  browser.value=String(i);obsidian.hidden=!n.file;
  if(n.file)obsidian.href='obsidian://open?'+new URLSearchParams({vault:n.vault,file:n.rel}).toString().replace(/\+/g,'%20');
  else obsidian.removeAttribute('href');
- noteBody.textContent='Læser noten …';
+ noteBody.textContent='Reading note…';
  try{
-  const result=n.file?await n.file.slice(0,MAX_READ).text():`# ${n.title}\n\nDette er en opdigtet note i Stjernevæv-demoen. Vælg din egen Obsidian-mappe for at læse dine noter lokalt.\n\n## Forbundne eksempler\n${pts[i].neighbors.map(j=>'- [['+real.nodes[j].rel+ '|' +real.nodes[j].title+']]').join('\n')}`;
+  const result=n.file?await n.file.slice(0,MAX_READ).text():`# ${n.title}\n\n${n.sample}\n\n## Linked samples\n${pts[i].neighbors.map(j=>'- [['+real.nodes[j].rel+'|'+real.nodes[j].title+']]').join('\n')}`;
   if(serial!==selectedRead)return;
-  currentText=result+(n.file&&n.file.size>MAX_READ?'\n\n[Visningen er afkortet. Åbn hele filen i Obsidian.]':'');displayNote();
- }catch{if(serial===selectedRead){currentText='';noteBody.textContent='Filen kunne ikke læses. Åbn den i Obsidian eller vælg mappen igen.'}}
+  currentText=result+(n.file&&n.file.size>MAX_READ?'\n\n[Preview shortened. Open the full file in Obsidian.]':'');displayNote();
+ }catch{if(serial===selectedRead){currentText='';noteBody.textContent='Could not read the note. Open it in Obsidian or choose the folder again.'}}
 }
 $('#note-close').addEventListener('click',()=>select(-1));
 browser.addEventListener('change',()=>select(Number(browser.value)));
-raw.addEventListener('click',()=>{asRaw=!asRaw;raw.textContent=asRaw?'Vis som note':'Vis Markdown';displayNote()});
+raw.addEventListener('click',()=>{asRaw=!asRaw;raw.textContent=asRaw?'Show rendered note':'Show Markdown';displayNote()});
 
-draw(performance.now()+36);
+
+const splitButton=makeButton('Split view',()=>{
+ if(innerWidth<760){vaultState.textContent='Split view needs a wider browser window.';return;}
+ if(real.nodes.length<2){vaultState.textContent='Split view needs at least two areas.';return;}
+ splitEnabled=!splitEnabled;buildGraph(real);resize();demoTime=0;stopDecode();lastDecodeKey='';reset(0);
+ splitButton.setAttribute('aria-pressed',String(dualDisplays));
+ if(splitEnabled&&!dualDisplays)vaultState.textContent='Split view needs at least two areas.';
+});
+splitButton.setAttribute('aria-pressed','false');
+const speedButton=makeButton('4× speed',()=>{demoSpeed=demoSpeed===1?4:1;speedButton.setAttribute('aria-pressed',String(demoSpeed===4));speedButton.textContent=demoSpeed===4?'1× speed':'4× speed';});
+speedButton.setAttribute('aria-pressed','false');
+const replayButton=makeButton('Replay scan',()=>{demoTime=0;start=undefined;stepNow=-1;cycle=-1;selected=-1;showNote(-1);stopDecode();lastDecodeKey='';});
+bar.append(splitButton,speedButton,replayButton);
+buildGraph(exampleGraph);resize();draw(performance.now()+36);
 </script></html>
