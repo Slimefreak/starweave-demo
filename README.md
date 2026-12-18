@@ -2,7 +2,7 @@
 
 [Try the latest wallpaper](https://slimefreak.github.io/starweave-demo/) · [Download for Lively](https://slimefreak.github.io/starweave-demo/Starweave-Lively.zip) · [Classic folder demo](https://slimefreak.github.io/starweave-demo/classic.html)
 
-An interactive 3D constellation with a robot spider, a helpful spiderling and a UFO that occasionally damages a node. The spider repairs it on screen. Access checks, decryption, damage and repairs are visual effects only.
+An interactive 3D constellation with a robot spider, a helpful spiderling and a UFO that occasionally damages a node. The spider repairs it on screen. The spider’s reading and decoding, UFO attacks and subsequent repairs are visual effects only. They never alter, delete, or encrypt your personal files.
 
 ![Starweave preview](wallpaper/preview.jpg)
 

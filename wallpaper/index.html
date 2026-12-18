@@ -773,9 +773,9 @@ function repairNotice(age){
  const {work,done,end}=repairTiming();
  if(age<560||age>=end)return null;
  if(ufoRepair?.duel&&age>=760&&age<3700)return {title:'UFO DUEL',sub:'SPIDER DEFENDING THE NODE',color:'#fac490',progress:0};
- if(age<work)return {title:'NODE DAMAGED',sub:'UFO HIT THE NODE',color:'#ff9d87',progress:0};
- if(age<done)return {title:'SPIDER REPAIRING',sub:'RESTORING THE NODE',color:'#9cf7f1',progress:skyClamp((age-work)/workMs)};
- return {title:'NODE RESTORED',sub:'FILE UNCHANGED',color:'#a7f8ba',progress:1};
+ if(age<work)return {title:'UFO DESTROYED A NODE',sub:'NODE OFFLINE',color:'#ff9d87',progress:0};
+ if(age<done)return {title:'SPIDER REPAIRING NODE',sub:'RESTORING CONNECTIONS',color:'#9cf7f1',progress:skyClamp((age-work)/workMs)};
+ return {title:'SPIDER REPAIRED THE NODE',sub:'NODE BACK ONLINE',color:'#a7f8ba',progress:1};
 }
 function paintRepairNotice(q,age){
  const n=repairNotice(age),p=panes[displayFor(pts[q.i])];if(!n||!p)return;
@@ -784,7 +784,7 @@ function paintRepairNotice(q,age){
  ctx.strokeStyle=n.color;ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(q.x+4,q.y+3);ctx.lineTo(x,y+7);ctx.lineTo(x+10,y+7);ctx.stroke();
  ctx.fillStyle='#0b1628e9';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#7faac86b';ctx.strokeRect(x,y,w,h);
  ctx.fillStyle=n.color;ctx.fillRect(x,y,2,h);ctx.font='700 10px Consolas, monospace';ctx.textBaseline='top';
- ctx.fillText(n.title,x+9,y+7);ctx.fillStyle='#b9ccdb';ctx.font='600 8px Consolas, monospace';ctx.fillText('SIMULATION / '+n.sub,x+9,y+22);
+ ctx.fillText(n.title,x+9,y+7);ctx.fillStyle='#b9ccdb';ctx.font='600 8px Consolas, monospace';ctx.fillText(n.sub,x+9,y+22);
  ctx.fillStyle='#263a51';ctx.fillRect(x+9,y+38,w-18,3);
  ctx.fillStyle=n.color;ctx.fillRect(x+9,y+38,Math.max(3,(w-18)*n.progress),3);ctx.restore();
 }
@@ -1204,7 +1204,7 @@ function displayDecode(job,now){
  const frame=Math.floor((now-job.opened)/67);
  let stage, status, message, meter;
  if(job.error){stage='error';status=job.error;message='';meter=0;}
- else if(job.retry&&age>=560&&age<1820){stage='denied-sim';status='ACCESS DENIED';message='SIMULATION \u00b7 READ ACCESS DENIED';meter=.16;}
+ else if(job.retry&&age>=560&&age<1820){stage='denied-sim';status='ACCESS DENIED';message='READ ACCESS DENIED';meter=.16;}
  else if(job.retry&&age>=1820&&now<grant){stage='retry';status='RETRYING \u00b7 TRYING AGAIN';message='';meter=.20;}
  else if(now-job.opened<530){stage='launch';status='01 / 05   DEPLOYING SPIDERLING';message='';meter=.07;}
  else if(now<grant){stage='opening';status='01 / 05   OPENING SAMPLE';message='';meter=Math.min(.18,(now-job.opened)/5400);}
@@ -1214,7 +1214,7 @@ function displayDecode(job,now){
   message='';meter=.24+progress*.65;
  }else if(age>=(job.retry?19450:17450)&&now>=unseal+decodeLength){
   stage='secured';status='05 / 05   FILE ENCRYPTED AND SECURED';
-  message='SIMULATION \u00b7 NO FILE WAS MODIFIED';meter=1;
+  message='NO FILE WAS MODIFIED';meter=1;
  }else{
   stage='approved';status='04 / 05   \u2713 DECODED AND VERIFIED';
   message=job.visible.length?job.lines.map(row=>row.join('')).join('\n'):'No preview available.';meter=1;
@@ -1516,6 +1516,8 @@ function swSlider(k){
  const update=()=>out.textContent=swPrefs[k]+suffix;update();row.append(name,input,out);swSettings.append(row);
  swControls[k]={input,update};bindStableSlider(input,min,max,step);input.addEventListener('input',()=>{swPrefs[k]=Number(input.value);update();swApply();if(k==='stars')makeStarfield();if(k==='nodeSpread'||k==='nodeTwist')applyCloudShape();swPersist();});
 }
+swSection("About Starweave");
+const aboutStarweave=document.createElement('p');aboutStarweave.className='sw-sources';aboutStarweave.textContent="The spider's reading, decoding and repairs, plus UFO damage, are only visual effects. This offline wallpaper contains fictional notes and cannot read, change, delete or encrypt personal files.";swSettings.append(aboutStarweave);
 swSection('View');
 const demoActions=document.createElement('div');demoActions.className='sw-sources';
 const demoReplay=document.createElement('button');demoReplay.type='button';demoReplay.textContent='Replay';
