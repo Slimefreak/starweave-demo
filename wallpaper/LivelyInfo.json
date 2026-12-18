@@ -2,7 +2,7 @@
   "AppVersion": "2.8.1.0",
   "Title": "Starweave",
   "Thumbnail": "preview.jpg",
-  "Preview": null,
+  "Preview": "preview.gif",
   "Desc": "Starweave runs offline with fictional sample notes. It does not read, upload, modify, encrypt, or delete personal files. The spider and UFO sequences are visual effects.",
   "Author": "Slimefreak",
   "License": null,

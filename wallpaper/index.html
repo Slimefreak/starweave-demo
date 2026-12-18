@@ -90,7 +90,7 @@ const swKey='starweave-public-wallpaper-v2';
   nodeSpread:[100,55,180,5,'Spread',' %'],nodeTwist:[0,0,100,5,'Twist (20–50)',' %'],
  opacity:[75,15,100,1,'Scanner background',' %'],spider:[100,50,175,5,'Main spider',' %'],baby:[100,55,160,5,'Spiderling',' %'],
  reading:[100,50,200,5,'Read speed',' %'],walking:[100,50,200,5,'Crawl speed',' %'],rows:[4,1,8,1,'Text lines',''],
- zoom:[100,0,125,5,'Automatic zoom',' %'],turn:[100,0,160,5,'Automatic turn',' %'],stars:[100,0,180,5,'Star brightness',' %'], celestialSize:[100,55,250,5,'Sun and moon size',' %'],sunCount:[2,0,3,1,'Suns per screen',''],moonCount:[3,0,5,1,'Moons per sun',''],collisionEvery:[120,30,300,5,'Collision interval',' sek.']
+ zoom:[100,0,125,5,'Automatic zoom',' %'],turn:[100,0,160,5,'Automatic turn',' %'],stars:[100,0,180,5,'Star brightness',' %'], celestialSize:[100,55,250,5,'Sun and moon size',' %'],sunCount:[2,0,3,1,'Suns per screen',''],moonCount:[3,0,5,1,'Moons per sun',''],collisionEvery:[120,30,300,5,'Collision interval',' sec']
 };
 const swColors={body:['#1479e3','Main spider body'],babyColor:['#1154a4','Spiderling body'],legs:['#35ff71','Legs'],signal:['#6feeff','Scanner accent']};
 const swHex=v=>typeof v==='string'&&/^#[a-f\d]{6}$/i.test(v);
@@ -135,7 +135,7 @@ const palettes=[
  {node:'#efdb63',light:'#fff7c8',rgb:'239,219,99'}
 ];
 const bucket=new Map();
-for(const p of pts){const folder=p.rel?.includes('/')?p.rel.split('/')[0]:'';const key=p.area??((p.vault??'Noter')+'/'+folder);if(!bucket.has(key))bucket.set(key,[]);bucket.get(key).push(p.i);}
+for(const p of pts){const folder=p.rel?.includes('/')?p.rel.split('/')[0]:'';const key=p.area??((p.vault??'Notes')+'/'+folder);if(!bucket.has(key))bucket.set(key,[]);bucket.get(key).push(p.i);}
 const regions=[];
 for(const [key,ids] of bucket){
  const base=key.endsWith('/')?key.slice(0,-1):key.split('/').pop();
@@ -388,7 +388,7 @@ function tickSpider(ms){
   }
   markerUpdates=Math.max(markerUpdates,limit);
   const problems=reports+badEdges;
-  statusEl.textContent=(marks.size===pts.length?'Tjek færdigt':(!done&&reads?'Scanning node':'Robotten tjekker'))+' · '+marks.size+'/'+pts.length+' · '+(problems?problems+' fejlmarkeringer':'graph checks passed')+(offlineAreaCount?' / '+offlineAreaCount+' offline':'');
+  statusEl.textContent=(marks.size===pts.length?'Scan complete':(!done&&reads?'Scanning node':'Spider checking'))+' · '+marks.size+'/'+pts.length+' · '+(problems?problems+' flagged issues':'graph checks passed')+(offlineAreaCount?' / '+offlineAreaCount+' offline':'');
   statusEl.style.color=problems?'#ffbd99':'#bad6be';
   c.dataset.scanChecked=String(marks.size);c.dataset.scanErrors=String(problems);
  }
@@ -1538,7 +1538,7 @@ swSection('Cluster shape');
 swSection('Pace and camera');['reading','walking','zoom','turn','stars'].forEach(swSlider);
 swSection('Starfield');
 ['sunCount','moonCount','celestialSize','collisionEvery'].forEach(swSlider);
-for(const [k,nameText] of [['meteors','Meteors'],['satellites','Satellites'],['saturnRings','Rings on small hubs'],['sunsMoons','Suns and moons'],['spaceDebris','Collisions'],['curiousUfo','Curious UFO'],['ufoSpider','UFO teases the spider'],['collectibleStars','Stjerner til UFO’en'],['ufoRepair','UFO chase and repair'],['clusterGlints','Hub sparkles'],['variedLinks','Varied connections'],['splitDemo','Split view'],['ecoSmooth','Spar lidt på ressourcer']]){
+for(const [k,nameText] of [['meteors','Meteors'],['satellites','Satellites'],['saturnRings','Rings on small hubs'],['sunsMoons','Suns and moons'],['spaceDebris','Collisions'],['curiousUfo','Curious UFO'],['ufoSpider','UFO teases the spider'],['collectibleStars','UFO collects stars'],['ufoRepair','UFO chase and repair'],['clusterGlints','Hub sparkles'],['variedLinks','Varied connections'],['splitDemo','Split view'],['ecoSmooth','Reduce resource use']]){
  const row=document.createElement('label'),name=document.createElement('span'),input=document.createElement('input'),out=document.createElement('output');
  row.className='sw-row';name.textContent=nameText;input.type='checkbox';input.dataset.key=k;
  const update=()=>{input.checked=swPrefs[k];out.textContent=swPrefs[k]?'On':'Off';};
@@ -1553,7 +1553,7 @@ for(const [k,[,title]] of Object.entries(swColors)){
  input.addEventListener('input',()=>{if(swHex(input.value)){swPrefs[k]=input.value;swApply();swPersist();}});
 }
 const swAreaRow=document.createElement('label'),swArea=document.createElement('select'),swAreaColor=document.createElement('input');
-swAreaRow.className='sw-area';swArea.setAttribute('aria-label','Vælg område');swAreaColor.setAttribute('aria-label','Områdets farve');swAreaColor.type='color';
+swAreaRow.className='sw-area';swArea.setAttribute('aria-label','Select region');swAreaColor.setAttribute('aria-label','Region color');swAreaColor.type='color';
 for(const r of regions){const o=document.createElement('option');o.value=r.label;o.textContent=r.displayLabel;swArea.append(o);}
 function swUpdateArea(){const r=regions.find(x=>x.label===swArea.value)??regions[0];if(r&&swHex(r.tone.node))swAreaColor.value=r.tone.node;}
 swArea.addEventListener('change',swUpdateArea);

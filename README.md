@@ -4,7 +4,7 @@
 
 An interactive 3D constellation with a robot spider, a helpful spiderling and a UFO that occasionally damages a node. The spider repairs it on screen. The spider’s reading and decoding, UFO attacks and subsequent repairs are visual effects only. They never alter, delete, or encrypt your personal files.
 
-![Starweave preview](wallpaper/preview.jpg)
+![Animated Starweave preview](wallpaper/preview.gif)
 
 > [!IMPORTANT]
 > **File safety:** The Lively wallpaper uses only built-in fictional data and runs entirely offline. It does not access, upload, alter, encrypt, or delete personal files. The spider and UFO sequences are visual effects.
