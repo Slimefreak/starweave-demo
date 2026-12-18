@@ -1,19 +1,26 @@
 # Starweave
 
-[Live demo](https://slimefreak.github.io/starweave-demo/)
+[Try the latest wallpaper](https://slimefreak.github.io/starweave-demo/) · [Download for Lively](https://slimefreak.github.io/starweave-demo/Starweave-Lively.zip) · [Classic folder demo](https://slimefreak.github.io/starweave-demo/classic.html)
 
-An interactive 3D note graph inspired by Obsidian. A mechanical spider follows graph links and releases a spiderling to decode a short sample note, character by character.
+An interactive 3D constellation with a robot spider, a helpful spiderling and a UFO that occasionally damages a node. The spider repairs it on screen. Access checks, decryption, damage and repairs are visual effects only.
 
-- Drag to rotate and scroll to zoom. Click a node to open the note viewer.
-- Turn on **Split view** in a wide window to rotate and zoom each graph separately. The spider can cross between the views; extra bridges only light up when it uses them.
-- The active view automatically zooms in for dense areas and out for smaller ones. Moving the view or using the scroll wheel temporarily overrides autozoom.
-- **Replay scan** restarts the animation. **4× speed** runs it faster.
-- Access denied, retry and encryption indicators are visual effects. No files are modified or encrypted.
+![Starweave preview](wallpaper/preview.jpg)
 
-## Privacy and local use
+## Install in Lively Wallpaper
 
-The demo ships with 73 fictional notes. It contains no personal vault, desktop helper, or local Windows configuration. Open `index.html` in a browser to run it offline.
+1. Download **Starweave-Lively.zip**. Do not extract it.
+2. Drag the ZIP into the **Lively Wallpaper** window to import it.
+3. Select **Starweave** in your library. Enable wallpaper mouse input in Lively if you want to use the controls from the desktop.
 
-**Choose Obsidian folder** optionally loads your Markdown files into the current browser session. They are never uploaded or persisted by Starweave. Imported notes appear in the manual note viewer only, not in the automatic decoding preview. **Restore demo** disconnects the selected folder. **Open in Obsidian** needs the Obsidian app and a matching vault name.
+## Controls
 
-This is the browser demo, not a Windows wallpaper installer.
+- Drag to rotate, scroll to zoom, and click a node to open a fictional note.
+- Open the gear to adjust spread, colors, scanner settings and animations. **Twist** applies to areas with 20–50 child nodes; large areas stay spherical.
+- **Split view** shows two independently rotatable and zoomable graph views. Lively's span mode can place these across two screens; both views also work in one browser window.
+- Tune the number of suns per view and moons per sun, or disable celestial effects. Meteors, satellites, glints and the playful UFO have separate switches.
+
+## Data and privacy
+
+The wallpaper uses **308 fictional notes** and runs offline. It has no network connection, Windows helper, filesystem reader, email or AI account integration. The probe graphics are fictional. Nothing on your PC is scanned, changed or encrypted.
+
+The [classic demo](https://slimefreak.github.io/starweave-demo/classic.html) still has the optional Obsidian folder picker for reading local Markdown notes in your browser. The wallpaper package does not include that picker.

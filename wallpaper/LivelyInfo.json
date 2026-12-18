@@ -1,0 +1,21 @@
+{
+  "AppVersion": "2.8.1.0",
+  "Title": "Starweave",
+  "Thumbnail": "preview.jpg",
+  "Preview": null,
+  "Desc": "An interactive 3D constellation with a robot spider, a playful UFO, and fictional notes. No network or private files.",
+  "Author": "Slimefreak",
+  "License": null,
+  "Contact": "https://github.com/Slimefreak/starweave-demo",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false,
+  "Version": 2,
+  "Tags": [
+    "space",
+    "interactive",
+    "graph",
+    "3D"
+  ]
+}
