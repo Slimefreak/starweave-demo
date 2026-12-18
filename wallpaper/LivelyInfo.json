@@ -3,7 +3,7 @@
   "Title": "Starweave",
   "Thumbnail": "preview.jpg",
   "Preview": null,
-  "Desc": "A 3D constellation with a robot spider and a UFO. Reading, decoding, damage and repair are visual effects. Fictional notes; no network or private files.",
+  "Desc": "Starweave runs offline with fictional sample notes. It does not read, upload, modify, encrypt, or delete personal files. The spider and UFO sequences are visual effects.",
   "Author": "Slimefreak",
   "License": null,
   "Contact": "https://github.com/Slimefreak/starweave-demo",

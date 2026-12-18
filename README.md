@@ -6,6 +6,9 @@ An interactive 3D constellation with a robot spider, a helpful spiderling and a 
 
 ![Starweave preview](wallpaper/preview.jpg)
 
+> [!IMPORTANT]
+> **File safety:** The Lively wallpaper uses only built-in fictional data and runs entirely offline. It does not access, upload, alter, encrypt, or delete personal files. The spider and UFO sequences are visual effects.
+
 ## Install in Lively Wallpaper
 
 1. Download **Starweave-Lively.zip**. Do not extract it.
