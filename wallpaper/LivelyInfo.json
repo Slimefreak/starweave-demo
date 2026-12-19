@@ -3,7 +3,7 @@
   "Title": "Starweave",
   "Thumbnail": "preview.jpg",
   "Preview": "preview.gif",
-  "Desc": "Starweave runs offline with fictional sample notes. It does not read, upload, modify, encrypt, or delete personal files. The spider and UFO sequences are visual effects.",
+  "Desc": "An interactive 3D constellation with rotating worlds, slow comets, and two local crews in split view. Runs offline with fictional notes. All scanning, solar events, UFO actions, and repairs are visual effects. It cannot access, upload, modify, encrypt, or delete personal files.",
   "Author": "Slimefreak",
   "License": null,
   "Contact": "https://github.com/Slimefreak/starweave-demo",
